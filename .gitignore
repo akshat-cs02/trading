@@ -1,0 +1,28 @@
+﻿# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# Logs / temp
+*.log
+*.tmp
+
+# Large raw source archive (296MB) - keep local, too big for normal GitHub push.
+# Use Git LFS if you really want to version this file.
+forex-gold/spot-max/kaggle_XAUUSD_M1_2004_2026.zip
