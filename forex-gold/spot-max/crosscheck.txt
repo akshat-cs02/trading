@@ -1,0 +1,24 @@
+XAUUSD_M1_merged.csv: 204005 rows 2026-05-07 22:59:00 -> 2026-12-02 13:59:00 last close 3659.985
+XAUUSD_M5_merged.csv: 200801 rows 2024-02-04 23:35:00 -> 2026-12-02 13:55:00 last close 3659.985
+XAUUSD_M15_merged.csv: 200267 rows 2018-06-13 20:45:00 -> 2026-12-02 13:45:00 last close 3659.985
+XAUUSD_M30_merged.csv: 200134 rows 2010-02-16 20:30:00 -> 2026-12-02 13:30:00 last close 3659.985
+XAUUSD_H1_merged.csv: 100419 rows 2010-02-16 20:00:00 -> 2026-12-02 13:00:00 last close 3659.985
+XAUUSD_H2_merged.csv: 51933 rows 2010-02-16 20:00:00 -> 2026-12-02 12:00:00 last close 3659.985
+XAUUSD_H4_merged.csv: 26879 rows 2010-02-16 20:00:00 -> 2026-12-02 12:00:00 last close 3659.985
+Kaggle M1: 6822714 rows 2004-06-11 07:18:00 -> 2026-02-27 05:41:00 first close 384.0 last close 5192.795
+kaggle_XAUUSD_H1.csv: 125793 rows 2004-06-11 07:00:00 -> 2026-02-27 05:00:00
+kaggle_XAUUSD_D1.csv: 5558 rows 2004-06-11 00:00:00 -> 2026-02-27 00:00:00
+XAUUSD_D1_long.csv: 5795 rows 2004-06-11 00:00:00 -> 2026-12-02 00:00:00 (Kaggle to 2026-02-27, then ForexSB)
+
+CROSS-CHECKS:
+Daily close Kaggle(MT4) vs ForexSB(H1-agg UTC), 4102 days 2010-03..2026-02: median diff -0.003%, mean -0.014%, p5 -0.217%, p95 +0.165%, max|diff| 2.423%
+  (forexsb shifted -1d: median -0.072%, mean|diff| 0.710%)
+  (forexsb shifted +1d: median +0.022%, mean|diff| 0.696%)
+  same-day mean|diff| 0.090%
+H1 close Kaggle vs ForexSB 2020, 5556 matched hours: median diff -0.013%, mean|diff| 0.254%
+anchor 2004-06-11: D1 close 384.10
+anchor 2010-02-16: D1 close 1118.94
+anchor 2020-08-06: D1 close 2063.25
+anchor 2026-01-29: D1 close 5377.59
+anchor 2026-02-27: D1 close 5192.80
+last ForexSB H1 close 3659.985 at 2026-12-02 13:00:00 UTC

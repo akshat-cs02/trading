@@ -1,0 +1,90 @@
+{
+ "v1": {
+  "version": "v1",
+  "total_days": 710,
+  "signals": 341,
+  "calls": 149,
+  "puts": 192,
+  "no_trade": 369,
+  "wins": 129,
+  "accuracy": 37.8,
+  "call_accuracy": 40.9,
+  "put_accuracy": 35.4,
+  "wrong": 212,
+  "wrong_on_flat_days": 76
+ },
+ "v2": {
+  "version": "v2_improved",
+  "total_days": 710,
+  "signals": 339,
+  "calls": 192,
+  "puts": 147,
+  "no_trade": 371,
+  "wins": 129,
+  "accuracy": 38.1,
+  "call_accuracy": 42.2,
+  "put_accuracy": 32.7,
+  "wrong": 210,
+  "wrong_on_flat_days": 78
+ },
+ "v3": {
+  "version": "v3_confluence_band800_CALLonly_reconstructed",
+  "total_days": 710,
+  "signals": 80,
+  "calls": 80,
+  "puts": 0,
+  "no_trade": 630,
+  "wins": 35,
+  "accuracy": 43.8,
+  "call_accuracy": 43.8,
+  "put_accuracy": 0,
+  "wrong": 45,
+  "wrong_on_flat_days": 19
+ },
+ "v3_pcr": {
+  "version": "v3_pcr_gt1",
+  "total_days": 710,
+  "signals": 40,
+  "calls": 40,
+  "puts": 0,
+  "no_trade": 670,
+  "wins": 20,
+  "accuracy": 50.0,
+  "call_accuracy": 50.0,
+  "put_accuracy": 0,
+  "wrong": 20,
+  "wrong_on_flat_days": 9
+ },
+ "period_split": {
+  "v2_2024_Jan-May2025": {
+   "days": 346,
+   "signals": 160,
+   "accuracy": 34.4
+  },
+  "v2_2025_Jun-Nov2026": {
+   "days": 364,
+   "signals": 179,
+   "accuracy": 41.3
+  },
+  "v3_2024_Jan-May2025": {
+   "days": 346,
+   "signals": 44,
+   "accuracy": 29.5
+  },
+  "v3_2025_Jun-Nov2026": {
+   "days": 364,
+   "signals": 36,
+   "accuracy": 61.1
+  },
+  "v3_pcr_2024_Jan-May2025": {
+   "days": 346,
+   "signals": 18,
+   "accuracy": 27.8
+  },
+  "v3_pcr_2025_Jun-Nov2026": {
+   "days": 364,
+   "signals": 22,
+   "accuracy": 68.2
+  }
+ }
+}

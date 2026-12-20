@@ -1,0 +1,125 @@
+{
+ "capital": 10000.0,
+ "closed_trades": 0,
+ "data_cutoff": {
+  "AUDUSD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "BTC": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "ETH": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "EURUSD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "GBPUSD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "SOL": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "USDCAD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "USDJPY": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "XAUUSD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  }
+ },
+ "kill_criteria": {
+  "closed_trades": 0,
+  "expectancy_kill": false,
+  "expectancy_r": null,
+  "full_months": 0,
+  "kill": false,
+  "last3_full_month_rets": [],
+  "month_kill": false,
+  "month_q10_threshold": -0.020873960058906803
+ },
+ "max_concurrent": 5,
+ "open_positions": [
+  {
+   "atr": 0.011757678559667348,
+   "bars_held": 4,
+   "cost_r": 0.007388419935603721,
+   "direction": -1,
+   "entry": 0.65153,
+   "entry_date": "2026-12-13",
+   "initial_stop": 0.6691665178395011,
+   "risk_amt": 50.0,
+   "signal_date": "2026-12-11",
+   "stop": 0.6691665178395011,
+   "strategy": "donchian20_w1_fixed_3r",
+   "symbol": "AUDUSD",
+   "tp": 0.598620446481497
+  },
+  {
+   "atr": 0.7079801542530137,
+   "bars_held": 2,
+   "cost_r": 0.03046526074273527,
+   "direction": 1,
+   "entry": 161.766,
+   "entry_date": "2026-12-15",
+   "initial_stop": 160.70402976862047,
+   "risk_amt": 50.0,
+   "signal_date": "2026-12-14",
+   "stop": 160.70402976862047,
+   "strategy": "donchian20_d1_atr_trail",
+   "symbol": "USDJPY",
+   "tp": null
+  },
+  {
+   "atr": 0.0061072445666186265,
+   "bars_held": 0,
+   "cost_r": 0.023297358590216692,
+   "direction": -1,
+   "entry": 1.06712,
+   "entry_date": "2026-12-17",
+   "initial_stop": 1.076280866849928,
+   "risk_amt": 50.0,
+   "signal_date": "2026-12-16",
+   "stop": 1.076280866849928,
+   "strategy": "donchian20_d1_atr_trail",
+   "symbol": "EURUSD",
+   "tp": null
+  },
+  {
+   "atr": 0.00652912134358672,
+   "bars_held": 0,
+   "cost_r": 0.029571717720177623,
+   "direction": 1,
+   "entry": 1.44808,
+   "entry_date": "2026-12-17",
+   "initial_stop": 1.43828631798462,
+   "risk_amt": 50.0,
+   "signal_date": "2026-12-16",
+   "stop": 1.43828631798462,
+   "strategy": "donchian20_d1_atr_trail",
+   "symbol": "USDCAD",
+   "tp": null
+  }
+ ],
+ "paper_only": true,
+ "pending_signals": [],
+ "realized_equity": 10000.0,
+ "risk_pct": 0.005,
+ "start_date": "2026-12-11",
+ "strategies": [
+  "donchian20_w1_fixed_3r",
+  "donchian20_d1_atr_trail"
+ ],
+ "tie_break": "same entry date: W1 before D1, then symbol A-Z; entries at open before that date's exits"
+}

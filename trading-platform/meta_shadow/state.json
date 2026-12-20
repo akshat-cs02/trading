@@ -1,0 +1,109 @@
+{
+ "capital": 10000.0,
+ "charges_calculated": false,
+ "data_cutoff": {
+  "AUDUSD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "BTC": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "ETH": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "EURUSD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "GBPUSD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "SOL": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "USDCAD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "USDJPY": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  },
+  "XAUUSD": {
+   "D1": "2026-12-17",
+   "W1": "2026-12-11"
+  }
+ },
+ "eligible_signals": 4,
+ "max_concurrent": 5,
+ "model_training": {
+  "D1": {
+   "base_rate": 0.3540794979079498,
+   "n_train": 1912,
+   "train_exit_max": "2026-11-27",
+   "train_signal_max": "2026-11-10",
+   "train_signal_min": "2000-01-03"
+  },
+  "W1": {
+   "base_rate": 0.351123595505618,
+   "n_train": 356,
+   "train_exit_max": "2026-11-27",
+   "train_signal_max": "2026-10-02",
+   "train_signal_min": "2000-01-28"
+  }
+ },
+ "paper_shadow_only": true,
+ "risk_pct": 0.005,
+ "shadow": {
+  "closed_trades": 0,
+  "expectancy_r": null,
+  "full_months": 0,
+  "kill_criteria": {
+   "closed_trades": 0,
+   "expectancy_kill": false,
+   "expectancy_r": null,
+   "full_months": 0,
+   "kill": false,
+   "last3_full_month_rets": [],
+   "month_kill": false,
+   "month_q10_threshold": -0.020873960058906803
+  },
+  "open_positions": 2,
+  "pending_signals": 0,
+  "pos_full_months": 0,
+  "realized_equity": 10000.0,
+  "worst_full_month": null
+ },
+ "skip_signals": 2,
+ "start_date": "2026-12-11",
+ "take_signals": 2,
+ "thresholds": {
+  "D1": 0.4,
+  "W1": 0.5
+ },
+ "unfiltered": {
+  "closed_trades": 0,
+  "expectancy_r": null,
+  "full_months": 0,
+  "kill_criteria": {
+   "closed_trades": 0,
+   "expectancy_kill": false,
+   "expectancy_r": null,
+   "full_months": 0,
+   "kill": false,
+   "last3_full_month_rets": [],
+   "month_kill": false,
+   "month_q10_threshold": -0.020873960058906803
+  },
+  "open_positions": 4,
+  "pending_signals": 0,
+  "pos_full_months": 0,
+  "realized_equity": 10000.0,
+  "worst_full_month": null
+ }
+}

@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #131722; color: #d1d4dc;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+body { display: flex; flex-direction: column; }
+header, #toolbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  padding: 6px 10px; background: #1c2030; border-bottom: 1px solid #2a2e39; }
+.group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.title { color: #fff; margin-right: 4px; }
+button, select, input[type="text"], input[type="date"] {
+  background: #2a2e39; color: #d1d4dc; border: 1px solid #363c4e; border-radius: 4px;
+  padding: 4px 9px; font-size: 13px; cursor: pointer; }
+button:hover, select:hover { background: #363c4e; }
+button.active { background: #2962ff; color: #fff; border-color: #2962ff; }
+input[type="color"] { width: 32px; height: 26px; padding: 0; border: 1px solid #363c4e;
+  background: #2a2e39; border-radius: 4px; cursor: pointer; }
+input[type="range"] { width: 220px; accent-color: #2962ff; }
+#legend { padding: 5px 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px;
+  background: #171b28; border-bottom: 1px solid #2a2e39; min-height: 26px; white-space: nowrap;
+  overflow-x: auto; }
+#legend .up { color: #26a69a; } #legend .down { color: #ef5350; }
+#chartWrap { flex: 1; position: relative; min-height: 300px; }
+#chart { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  cursor: crosshair; touch-action: none; }
+/* Auto overlay / indicator toggle bar (phone-tap sized, wraps) */
+#ovBar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  padding: 6px 10px; background: #1c2030; border-bottom: 1px solid #2a2e39; }
+#ovBar[hidden] { display: none; }
+#ovBar button { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 8px; }
+#ovBar .ovNote { color: #787b86; font-size: 12px; flex-basis: 100%; }
+footer { padding: 4px 10px; color: #787b86; font-size: 12px; background: #171b28;
+  border-top: 1px solid #2a2e39; }
+#replayInfo { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+
+/* TradingView-familiar layout: top symbol/TF bar, left drawing toolbar,
+   big chart, OHLC legend overlay top-left, price scale right, time bottom */
+#main { display: flex; flex: 1; min-height: 0; }
+#toolbar { flex-direction: column; align-items: stretch; width: 168px; flex: 0 0 168px;
+  border-bottom: none; border-right: 1px solid #2a2e39; overflow-y: auto; }
+#toolbar .group { flex-direction: column; align-items: stretch; }
+#toolbar button { text-align: left; padding: 9px 10px; font-size: 14px; }
+#legend { position: absolute; top: 8px; left: 10px; z-index: 2; background: transparent;
+  border: none; pointer-events: none; text-shadow: 0 1px 2px #000; }
+@media (max-width: 640px) {
+  #toolbar { width: 54px; flex-basis: 54px; padding: 6px 4px; }
+  #toolbar button { font-size: 0; text-align: center; padding: 10px 2px; }
+  #toolbar button::first-letter { font-size: 17px; }
+  #toolbar input[type="text"], #toolbar input[type="range"], #replayInfo { display: none; }
+  header .title { display: none; }
+}
+
+/* Bottom replay bar: easy-tap controls (phone-friendly) */
+#replayControls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 8px 10px; background: #1c2030; border-top: 1px solid #2a2e39; }
+#replayControls[hidden] { display: none; }
+#replayControls button, #replayControls select { min-height: 44px; padding: 8px 14px;
+  font-size: 15px; border-radius: 8px; }
+#replayControls #skipBtn { background: #2962ff; color: #fff; border-color: #2962ff;
+  font-weight: 700; padding: 8px 20px; }
+#replayControls .modeSeg { display: inline-flex; }
+#replayControls .modeSeg button { border-radius: 0; }
+#replayControls .modeSeg button:first-child { border-radius: 8px 0 0 8px; }
+#replayControls .modeSeg button:last-child { border-radius: 0 8px 8px 0; }
+#replayControls input[type="range"] { flex: 1 1 140px; min-height: 44px; }
+#replayInfo { font-size: 13px; color: #d1d4dc; }
+@media (max-width: 640px) {
+  header button, header select, header input[type="date"] { min-height: 40px; }
+  #replayControls button, #replayControls select { min-height: 48px; font-size: 15px; }
+  #replayInfo { flex-basis: 100%; }
+}

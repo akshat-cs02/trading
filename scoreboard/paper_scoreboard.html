@@ -1,0 +1,55 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Tests Scoreboard</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f14;color:#e5edf5;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;padding:20px 14px 36px}
+.wrap{max-width:760px;margin:auto}h1{font-size:26px;margin:4px 0 2px}.meta{color:#8fa3b8;font-size:13px;margin:0 0 18px}
+.card{background:#121a24;border:1px solid #1f2c3d;border-left:4px solid var(--a);border-radius:14px;padding:16px;margin:0 0 14px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}h2{font-size:17px;margin:0}
+.sub{color:#8fa3b8;font-size:12.5px;margin:3px 0 0}.eq{font-size:24px;font-weight:700;text-align:right;white-space:nowrap}
+.eq span{display:block;font-size:12px;font-weight:400;color:#8fa3b8}
+.row{display:flex;gap:10px;margin:14px 0 10px}.row div{flex:1;background:#0d141d;border-radius:10px;padding:9px 10px}
+.row b{font-size:17px;display:block}.row span{font-size:11.5px;color:#8fa3b8}
+.bar{height:6px;background:#1c2938;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a);border-radius:99px}
+.note{color:#b7c6d6;font-size:13px;line-height:1.5;margin:11px 0 0}
+.foot{color:#72869c;font-size:12.5px;line-height:1.6;margin-top:18px}
+</style></head><body><div class="wrap">
+<h1>Paper Tests Scoreboard</h1>
+<p class="meta">Saare 5 demo/paper tests ek jagah · raw calculation, koi charges nahi · updated 19 Dec 2026, subah IST · data 18 Dec (Friday) close tak · pehla poora hafta</p>
+<section class="card" style="--a:#22c55e">
+ <div class="top"><div><h2>London Breakout — RR3</h2><p class="sub">Intraday M15 · din me max 1 trade · SL 30 pips / gold $3 · target 1:3</p></div>
+ <div class="eq">$118.11<span>+$18.11 / start $100</span></div></div>
+ <div class="row"><div><b>5</b><span>closed trades</span></div>
+ <div><b>80%</b><span>win rate (4/5)</span></div>
+ <div><b>5/30</b><span>judge target</span></div></div>
+ <div class="bar"><i style="width:16.7%"></i></div>
+ <p class="note">Pehla hafta (14–18 Dec): $100 → $118.11, 4 jeet 1 haar. 18 Dec USDJPY LONG EOD par +$3.08 close hua (TP nahi chhua). 5 trades se kuch prove nahi — 30–50 par judge hoga.</p></section><section class="card" style="--a:#38bdf8">
+ <div class="top"><div><h2>London Breakout — RR1</h2><p class="sub">Wahi entries, sirf target 1:1 · lot equity ke saath scale</p></div>
+ <div class="eq">$107.86<span>+$7.86 / start $100</span></div></div>
+ <div class="row"><div><b>5</b><span>closed trades</span></div>
+ <div><b>80%</b><span>win rate (4/5)</span></div>
+ <div><b>5/30</b><span>judge target</span></div></div>
+ <div class="bar"><i style="width:16.7%"></i></div>
+ <p class="note">Wahi 5 entries, wahi 80% win — lekin RR3 +$18.11 vs RR1 +$7.86, matlab same win rate par RR3 ne 2.3 guna kamaya. Chhota target yahan win rate badha nahi raha, sirf profit kaat raha hai. Sample abhi chhota hai.</p></section><section class="card" style="--a:#f59e0b">
+ <div class="top"><div><h2>M5 Scalping — tera 2-SL rule</h2><p class="sub">Saari entries · 2 stop-loss hit = us din band · lot scale</p></div>
+ <div class="eq">$102.81<span>+$2.81 / start $100</span></div></div>
+ <div class="row"><div><b>30</b><span>closed trades</span></div>
+ <div><b>73.3%</b><span>win rate (22/30)</span></div>
+ <div><b>30/100</b><span>judge target</span></div></div>
+ <div class="bar"><i style="width:30%"></i></div>
+ <p class="note">18 Dec: 4 trades, −$2.69 — hafte ki kamai ka aadha ek din me wapas. 73% win par bhi sirf +$2.81, kyunki jeet chhoti aur haar badi hai. Poore historical data par ye variant ruin hua tha ($100 → $19.86) — 100+ trades par judge hoga.</p></section><section class="card" style="--a:#a78bfa">
+ <div class="top"><div><h2>Weekly/Daily Donchian Tracker</h2><p class="sub">W1 + D1 breakout · 0.5% risk/trade · max 5 positions</p></div>
+ <div class="eq">$9,991.61<span>MTM −$8.39 / start $10,000 · realized $10,000</span></div></div>
+ <div class="row"><div><b>0</b><span>closed trades</span></div>
+ <div><b>4</b><span>open positions</span></div>
+ <div><b>0/30</b><span>judge target</span></div></div>
+ <div class="bar"><i style="width:0.0%"></i></div>
+ <p class="note">Friday ko MTM −$46.91 se sudhar ke −$8.39 ho gaya. Open (18 Dec close): AUDUSD W1 SHORT @0.65153 +$16.56 · USDJPY D1 LONG @161.766 −$1.41 · EURUSD D1 SHORT @1.06712 +$3.11 (laal se hara) · USDCAD D1 LONG @1.44808 −$26.65 (sabse kamzor, stop 1.43829). Risk har trade par 50, realized abhi 10,000, 0 closed.</p></section><section class="card" style="--a:#f472b6">
+ <div class="top"><div><h2>ML Filter Shadow</h2><p class="sub">Donchian signals par take/skip filter · frozen model, retrain nahi</p></div>
+ <div class="eq">$9,976.46<span>MTM −$23.54 / start $10,000 · realized $10,000</span></div></div>
+ <div class="row"><div><b>0</b><span>closed trades</span></div>
+ <div><b>2 TAKE / 2 SKIP</b><span>4 signals</span></div>
+ <div><b>0/30</b><span>judge target</span></div></div>
+ <div class="bar"><i style="width:0.0%"></i></div>
+ <p class="note">Filter ke TAKE kiye EURUSD (+$3.11) aur USDCAD (−$26.65) net −$23.54 par hain. Skip kiya AUDUSD hi sabse achhi position hai (+$16.56), isiliye shadow unfiltered se $15.15 peeche hai. 0 closed trades — ye verdict nahi, bas pehli jhalak hai.</p></section>
+<p class="foot">Ye sab demo/paper hai, real money nahi. Koi bhi test abhi proven nahi — har card par judge target likha hai, usse pehle ke numbers sirf shuruaat hain, result nahi.</p>
+</div></body></html>

@@ -1,0 +1,93 @@
+{
+ "configs_tested": 182,
+ "strategies": [
+  "donchian20_w1",
+  "donchian20_d1",
+  "donchian55_d1",
+  "donchian20_h4",
+  "donchian20_h1",
+  "ma_pullback_d1",
+  "ma_pullback_h4",
+  "ma_pullback_h1",
+  "sr_break_retest_d1",
+  "sr_break_retest_h4",
+  "trendline_break_d1",
+  "trendline_break_h4",
+  "vol_squeeze_d1",
+  "vol_squeeze_h4",
+  "ict_sweep_mss_h4",
+  "ict_sweep_mss_h1",
+  "ict_sweep_mss_h1_kz",
+  "ict_sweep_mss_m15_kz",
+  "fvg_retest_h4",
+  "fvg_retest_h1",
+  "fvg_retest_m15",
+  "ob_retest_h4",
+  "ob_retest_h1",
+  "premium_discount_h4",
+  "session_range_h1",
+  "session_range_m15"
+ ],
+ "exits": [
+  "fixed_1r",
+  "fixed_1.5r",
+  "fixed_2r",
+  "fixed_3r",
+  "atr_trail",
+  "swing_trail",
+  "be1r_tp3r"
+ ],
+ "top12": [
+  [
+   "donchian20_w1",
+   "swing_trail"
+  ],
+  [
+   "donchian20_w1",
+   "fixed_3r"
+  ],
+  [
+   "donchian20_w1",
+   "be1r_tp3r"
+  ],
+  [
+   "donchian55_d1",
+   "swing_trail"
+  ],
+  [
+   "donchian20_d1",
+   "swing_trail"
+  ],
+  [
+   "donchian55_d1",
+   "fixed_3r"
+  ],
+  [
+   "donchian20_w1",
+   "fixed_2r"
+  ],
+  [
+   "donchian20_d1",
+   "fixed_3r"
+  ],
+  [
+   "donchian55_d1",
+   "be1r_tp3r"
+  ],
+  [
+   "donchian20_d1",
+   "atr_trail"
+  ],
+  [
+   "donchian20_w1",
+   "fixed_1.5r"
+  ],
+  [
+   "ma_pullback_d1",
+   "swing_trail"
+  ]
+ ],
+ "replay_checked": 36,
+ "replay_reproduced": 36,
+ "runtime_s": 323.4
+}

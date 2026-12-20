@@ -1,0 +1,17 @@
+{
+ "seed": 20261213,
+ "capital": 10000.0,
+ "periods": {
+  "is": [
+   "2015-01-01",
+   "2021-01-01"
+  ],
+  "oos": [
+   "2021-01-01",
+   "2026-12-01"
+  ]
+ },
+ "cap_rule": "max(5%, max_conc*risk_pct)",
+ "weekly": "7-day blocks from period start, daily MTM",
+ "gross": "zero charges/swap per user instruction"
+}

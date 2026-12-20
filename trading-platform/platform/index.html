@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Backtesting Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="group">
+    <strong class="title">Backtest Platform</strong>
+    <select id="symbol" title="Symbol"></select>
+    <span id="tfButtons"></span>
+    <button id="chartType" title="Toggle candle / bar chart">Candles</button>
+  </div>
+  <div class="group">
+    <input type="date" id="jumpDate" title="Jump to date (UTC). In replay, positions just before that date so Play forms its candle.">
+    <button id="jumpBtn">Go</button>
+    <button id="latestBtn" title="Load latest bars">Latest</button>
+    <button id="zoomOut" title="Zoom out (−)">−</button>
+    <button id="zoomIn" title="Zoom in (+)">+</button>
+    <button id="autoFit" class="active" title="Price scale auto-fits visible bars. Drag the right price axis to scale manually.">Auto scale</button>
+    <button id="resetView">Reset view</button>
+    <button id="ovToggle" title="Auto overlays + indicators (drawing aids, not signals — see INDICATORS.md)">ƒx Indicators</button>
+  </div>
+</header>
+<div id="ovBar" hidden></div>
+
+<div id="main">
+<div id="toolbar">
+  <div class="group" id="tools">
+    <button data-tool="cursor" class="tool active" title="Select / move / pan">Cursor</button>
+    <button data-tool="hline" class="tool" title="Horizontal line (support/resistance)">─ H-Line</button>
+    <button data-tool="trend" class="tool" title="Trendline: click two points">╱ Trendline</button>
+    <button data-tool="rect" class="tool" title="Zone / rectangle (FVG, order block): click two corners">▭ Zone</button>
+  </div>
+  <div class="group">
+    <input type="color" id="drawColor" value="#f5c542" title="Drawing colour">
+    <input type="text" id="drawLabel" placeholder="label (e.g. FVG, OB, S/R)" size="16">
+    <button id="deleteSel" title="Delete selected drawing (Del)">Delete selected</button>
+    <button id="clearAll">Clear all</button>
+    <button id="exportBtn">Export JSON</button>
+    <button id="importBtn">Import JSON</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+  <div class="group">
+    <button id="replayToggle" title="Live-forming replay: future bars hidden, current candle forms from lower-timeframe sub-bars">▶ Replay</button>
+  </div>
+</div>
+
+
+<div id="chartWrap"><div id="legend">Loading…</div><canvas id="chart"></canvas></div>
+</div>
+<div id="replayControls" hidden>
+  <button id="stepBackBar" title="Step back one full bar (Shift+←)">⏮ bar</button>
+  <button id="stepBack" title="Step back one sub-bar (←)">‹ sub</button>
+  <span class="modeSeg" role="group" aria-label="Replay mode">
+    <button id="modeLive" class="active" title="Live forming: Play advances sub-bar by sub-bar, candle forms like live market">Live forming</button><button id="modeBar" title="Bar-by-bar: Play advances one completed candle at a time">Bar-by-bar</button>
+  </span>
+  <button id="playPause" title="Play / pause (Space)">▶ Play</button>
+  <button id="skipBtn" title="Skip: complete current candle instantly and jump straight to the next candle (no intrabar movement)">Skip ⏭</button>
+  <button id="stepFwd" title="Step forward one sub-bar (→)">sub ›</button>
+  <button id="stepFwdBar" title="Step forward one full bar (Shift+→)">bar ⏭</button>
+  <select id="speed" title="Replay speed (sub-bar steps per second)">
+    <option value="0.5">0.5/s</option>
+    <option value="1">1/s</option>
+    <option value="2">2/s</option>
+    <option value="5" selected>5/s</option>
+    <option value="10">10/s</option>
+    <option value="20">20/s</option>
+  </select>
+  <input type="range" id="replaySlider" min="0" max="0" value="0" title="Scrub to a completed bar">
+  <span id="replayInfo"></span>
+</div>
+<footer id="status"></footer>
+
+<script src="scale_math.js"></script>
+<script src="overlays.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

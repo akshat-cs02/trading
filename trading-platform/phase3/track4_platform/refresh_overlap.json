@@ -1,0 +1,1300 @@
+{
+ "source_tails": {
+  "EURUSD_M1": "2026-12-11 21:59:00",
+  "EURUSD_M5": "2026-12-11 21:55:00",
+  "EURUSD_M15": "2026-12-11 21:45:00",
+  "EURUSD_M30": "2026-12-11 21:30:00",
+  "USDJPY_M1": "2026-12-11 21:59:00",
+  "USDJPY_M5": "2026-12-11 21:55:00",
+  "USDJPY_M15": "2026-12-11 21:45:00",
+  "USDJPY_M30": "2026-12-11 21:30:00",
+  "GBPUSD_M1": "2026-12-11 21:59:00",
+  "GBPUSD_M5": "2026-12-11 21:55:00",
+  "GBPUSD_M15": "2026-12-11 21:45:00",
+  "GBPUSD_M30": "2026-12-11 21:30:00",
+  "AUDUSD_M1": "2026-12-11 21:59:00",
+  "AUDUSD_M5": "2026-12-11 21:55:00",
+  "AUDUSD_M15": "2026-12-11 21:45:00",
+  "AUDUSD_M30": "2026-12-11 21:30:00",
+  "USDCAD_M1": "2026-12-11 21:59:00",
+  "USDCAD_M5": "2026-12-11 21:55:00",
+  "USDCAD_M15": "2026-12-11 21:45:00",
+  "USDCAD_M30": "2026-12-11 21:30:00",
+  "XAUUSD_M1": "2026-12-11 21:59:00",
+  "XAUUSD_M5": "2026-12-11 21:55:00",
+  "XAUUSD_M15": "2026-12-11 21:45:00",
+  "XAUUSD_M30": "2026-12-11 21:30:00",
+  "BTCUSDT_D1": "2026-12-12 00:00:00",
+  "BTCUSDT_H1": "2026-12-12 23:00:00",
+  "BTCUSDT_M15": "2026-12-12 23:45:00",
+  "BTCUSDT_M5": "2026-12-12 23:55:00",
+  "BTCUSDT_M1": "2026-12-12 23:59:00",
+  "ETHUSDT_D1": "2026-12-12 00:00:00",
+  "ETHUSDT_H1": "2026-12-12 23:00:00",
+  "ETHUSDT_M15": "2026-12-12 23:45:00",
+  "ETHUSDT_M5": "2026-12-12 23:55:00",
+  "ETHUSDT_M1": "2026-12-12 23:59:00",
+  "SOLUSDT_D1": "2026-12-12 00:00:00",
+  "SOLUSDT_H1": "2026-12-12 23:00:00",
+  "SOLUSDT_M15": "2026-12-12 23:45:00",
+  "SOLUSDT_M5": "2026-12-12 23:55:00",
+  "SOLUSDT_M1": "2026-12-12 23:59:00"
+ },
+ "overlap": {
+  "EURUSD_W1": {
+   "compared": 5,
+   "exact": 5,
+   "mismatch": 0,
+   "volume_exact": 5,
+   "first": "2026-11-06 00:00:00",
+   "last": "2026-12-04 00:00:00",
+   "mismatch_examples": []
+  },
+  "EURUSD_D1": {
+   "compared": 34,
+   "exact": 34,
+   "mismatch": 0,
+   "volume_exact": 34,
+   "first": "2026-11-01 00:00:00",
+   "last": "2026-12-09 00:00:00",
+   "mismatch_examples": []
+  },
+  "EURUSD_H4": {
+   "compared": 177,
+   "exact": 176,
+   "mismatch": 1,
+   "volume_exact": 176,
+   "first": "2026-11-01 20:00:00",
+   "last": "2026-12-10 08:00:00",
+   "mismatch_examples": [
+    {
+     "ts": "2026-11-27 12:00:00",
+     "new": [
+      1.09668,
+      1.09705,
+      1.09343,
+      1.09399
+     ],
+     "old": [
+      1.09668,
+      1.09705,
+      1.09425,
+      1.09498
+     ]
+    }
+   ]
+  },
+  "EURUSD_H1": {
+   "compared": 688,
+   "exact": 688,
+   "mismatch": 0,
+   "volume_exact": 688,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:00:00",
+   "mismatch_examples": []
+  },
+  "EURUSD_M15": {
+   "compared": 2752,
+   "exact": 2752,
+   "mismatch": 0,
+   "volume_exact": 2752,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:45:00",
+   "mismatch_examples": []
+  },
+  "EURUSD_M30_subbar": {
+   "compared": 241,
+   "exact": 241,
+   "mismatch": 0,
+   "volume_exact": 241,
+   "first": "2026-11-20 13:30:00",
+   "last": "2026-11-27 13:30:00",
+   "mismatch_examples": []
+  },
+  "EURUSD_M5_subbar": {
+   "compared": 1441,
+   "exact": 1441,
+   "mismatch": 0,
+   "volume_exact": 1441,
+   "first": "2026-11-20 13:55:00",
+   "last": "2026-11-27 13:55:00",
+   "mismatch_examples": []
+  },
+  "EURUSD_M1_subbar": {
+   "compared": 7190,
+   "exact": 7190,
+   "mismatch": 0,
+   "volume_exact": 7190,
+   "first": "2026-11-20 13:59:00",
+   "last": "2026-11-27 13:59:00",
+   "mismatch_examples": []
+  },
+  "USDJPY_W1": {
+   "compared": 5,
+   "exact": 5,
+   "mismatch": 0,
+   "volume_exact": 5,
+   "first": "2026-11-06 00:00:00",
+   "last": "2026-12-04 00:00:00",
+   "mismatch_examples": []
+  },
+  "USDJPY_D1": {
+   "compared": 34,
+   "exact": 34,
+   "mismatch": 0,
+   "volume_exact": 34,
+   "first": "2026-11-01 00:00:00",
+   "last": "2026-12-09 00:00:00",
+   "mismatch_examples": []
+  },
+  "USDJPY_H4": {
+   "compared": 177,
+   "exact": 176,
+   "mismatch": 1,
+   "volume_exact": 176,
+   "first": "2026-11-01 20:00:00",
+   "last": "2026-12-10 08:00:00",
+   "mismatch_examples": [
+    {
+     "ts": "2026-11-27 12:00:00",
+     "new": [
+      159.389,
+      159.594,
+      159.379,
+      159.547
+     ],
+     "old": [
+      159.389,
+      159.58,
+      159.379,
+      159.557
+     ]
+    }
+   ]
+  },
+  "USDJPY_H1": {
+   "compared": 688,
+   "exact": 688,
+   "mismatch": 0,
+   "volume_exact": 688,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:00:00",
+   "mismatch_examples": []
+  },
+  "USDJPY_M15": {
+   "compared": 2752,
+   "exact": 2752,
+   "mismatch": 0,
+   "volume_exact": 2752,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:45:00",
+   "mismatch_examples": []
+  },
+  "USDJPY_M30_subbar": {
+   "compared": 241,
+   "exact": 241,
+   "mismatch": 0,
+   "volume_exact": 241,
+   "first": "2026-11-20 13:30:00",
+   "last": "2026-11-27 13:30:00",
+   "mismatch_examples": []
+  },
+  "USDJPY_M5_subbar": {
+   "compared": 1441,
+   "exact": 1441,
+   "mismatch": 0,
+   "volume_exact": 1441,
+   "first": "2026-11-20 13:55:00",
+   "last": "2026-11-27 13:55:00",
+   "mismatch_examples": []
+  },
+  "USDJPY_M1_subbar": {
+   "compared": 7186,
+   "exact": 7186,
+   "mismatch": 0,
+   "volume_exact": 7186,
+   "first": "2026-11-20 13:59:00",
+   "last": "2026-11-27 13:59:00",
+   "mismatch_examples": []
+  },
+  "GBPUSD_W1": {
+   "compared": 5,
+   "exact": 5,
+   "mismatch": 0,
+   "volume_exact": 5,
+   "first": "2026-11-06 00:00:00",
+   "last": "2026-12-04 00:00:00",
+   "mismatch_examples": []
+  },
+  "GBPUSD_D1": {
+   "compared": 34,
+   "exact": 34,
+   "mismatch": 0,
+   "volume_exact": 34,
+   "first": "2026-11-01 00:00:00",
+   "last": "2026-12-09 00:00:00",
+   "mismatch_examples": []
+  },
+  "GBPUSD_H4": {
+   "compared": 177,
+   "exact": 176,
+   "mismatch": 1,
+   "volume_exact": 176,
+   "first": "2026-11-01 20:00:00",
+   "last": "2026-12-10 08:00:00",
+   "mismatch_examples": [
+    {
+     "ts": "2026-11-27 12:00:00",
+     "new": [
+      1.31295,
+      1.31345,
+      1.30975,
+      1.3105
+     ],
+     "old": [
+      1.31295,
+      1.31345,
+      1.31069,
+      1.31198
+     ]
+    }
+   ]
+  },
+  "GBPUSD_H1": {
+   "compared": 688,
+   "exact": 688,
+   "mismatch": 0,
+   "volume_exact": 688,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:00:00",
+   "mismatch_examples": []
+  },
+  "GBPUSD_M15": {
+   "compared": 2752,
+   "exact": 2752,
+   "mismatch": 0,
+   "volume_exact": 2752,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:45:00",
+   "mismatch_examples": []
+  },
+  "GBPUSD_M30_subbar": {
+   "compared": 241,
+   "exact": 241,
+   "mismatch": 0,
+   "volume_exact": 241,
+   "first": "2026-11-20 13:30:00",
+   "last": "2026-11-27 13:30:00",
+   "mismatch_examples": []
+  },
+  "GBPUSD_M5_subbar": {
+   "compared": 1441,
+   "exact": 1441,
+   "mismatch": 0,
+   "volume_exact": 1441,
+   "first": "2026-11-20 13:55:00",
+   "last": "2026-11-27 13:55:00",
+   "mismatch_examples": []
+  },
+  "GBPUSD_M1_subbar": {
+   "compared": 7186,
+   "exact": 7186,
+   "mismatch": 0,
+   "volume_exact": 7186,
+   "first": "2026-11-20 13:59:00",
+   "last": "2026-11-27 13:59:00",
+   "mismatch_examples": []
+  },
+  "AUDUSD_W1": {
+   "compared": 5,
+   "exact": 5,
+   "mismatch": 0,
+   "volume_exact": 5,
+   "first": "2026-11-06 00:00:00",
+   "last": "2026-12-04 00:00:00",
+   "mismatch_examples": []
+  },
+  "AUDUSD_D1": {
+   "compared": 34,
+   "exact": 34,
+   "mismatch": 0,
+   "volume_exact": 34,
+   "first": "2026-11-01 00:00:00",
+   "last": "2026-12-09 00:00:00",
+   "mismatch_examples": []
+  },
+  "AUDUSD_H4": {
+   "compared": 177,
+   "exact": 176,
+   "mismatch": 1,
+   "volume_exact": 176,
+   "first": "2026-11-01 20:00:00",
+   "last": "2026-12-10 08:00:00",
+   "mismatch_examples": [
+    {
+     "ts": "2026-11-27 12:00:00",
+     "new": [
+      0.66689,
+      0.66741,
+      0.66368,
+      0.66421
+     ],
+     "old": [
+      0.66689,
+      0.66741,
+      0.66536,
+      0.66598
+     ]
+    }
+   ]
+  },
+  "AUDUSD_H1": {
+   "compared": 688,
+   "exact": 688,
+   "mismatch": 0,
+   "volume_exact": 688,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:00:00",
+   "mismatch_examples": []
+  },
+  "AUDUSD_M15": {
+   "compared": 2752,
+   "exact": 2752,
+   "mismatch": 0,
+   "volume_exact": 2752,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:45:00",
+   "mismatch_examples": []
+  },
+  "AUDUSD_M30_subbar": {
+   "compared": 241,
+   "exact": 241,
+   "mismatch": 0,
+   "volume_exact": 241,
+   "first": "2026-11-20 13:30:00",
+   "last": "2026-11-27 13:30:00",
+   "mismatch_examples": []
+  },
+  "AUDUSD_M5_subbar": {
+   "compared": 1441,
+   "exact": 1441,
+   "mismatch": 0,
+   "volume_exact": 1441,
+   "first": "2026-11-20 13:55:00",
+   "last": "2026-11-27 13:55:00",
+   "mismatch_examples": []
+  },
+  "AUDUSD_M1_subbar": {
+   "compared": 7183,
+   "exact": 7183,
+   "mismatch": 0,
+   "volume_exact": 7183,
+   "first": "2026-11-20 13:59:00",
+   "last": "2026-11-27 13:59:00",
+   "mismatch_examples": []
+  },
+  "USDCAD_W1": {
+   "compared": 5,
+   "exact": 5,
+   "mismatch": 0,
+   "volume_exact": 5,
+   "first": "2026-11-06 00:00:00",
+   "last": "2026-12-04 00:00:00",
+   "mismatch_examples": []
+  },
+  "USDCAD_D1": {
+   "compared": 34,
+   "exact": 34,
+   "mismatch": 0,
+   "volume_exact": 34,
+   "first": "2026-11-01 00:00:00",
+   "last": "2026-12-09 00:00:00",
+   "mismatch_examples": []
+  },
+  "USDCAD_H4": {
+   "compared": 177,
+   "exact": 176,
+   "mismatch": 1,
+   "volume_exact": 176,
+   "first": "2026-11-01 20:00:00",
+   "last": "2026-12-10 08:00:00",
+   "mismatch_examples": [
+    {
+     "ts": "2026-11-27 12:00:00",
+     "new": [
+      1.42393,
+      1.42611,
+      1.42333,
+      1.42496
+     ],
+     "old": [
+      1.42393,
+      1.42611,
+      1.42333,
+      1.42407
+     ]
+    }
+   ]
+  },
+  "USDCAD_H1": {
+   "compared": 688,
+   "exact": 688,
+   "mismatch": 0,
+   "volume_exact": 688,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:00:00",
+   "mismatch_examples": []
+  },
+  "USDCAD_M15": {
+   "compared": 2752,
+   "exact": 2752,
+   "mismatch": 0,
+   "volume_exact": 2752,
+   "first": "2026-11-01 22:00:00",
+   "last": "2026-12-10 13:45:00",
+   "mismatch_examples": []
+  },
+  "USDCAD_M30_subbar": {
+   "compared": 241,
+   "exact": 241,
+   "mismatch": 0,
+   "volume_exact": 241,
+   "first": "2026-11-20 13:30:00",
+   "last": "2026-11-27 13:30:00",
+   "mismatch_examples": []
+  },
+  "USDCAD_M5_subbar": {
+   "compared": 1441,
+   "exact": 1441,
+   "mismatch": 0,
+   "volume_exact": 1441,
+   "first": "2026-11-20 13:55:00",
+   "last": "2026-11-27 13:55:00",
+   "mismatch_examples": []
+  },
+  "USDCAD_M1_subbar": {
+   "compared": 7179,
+   "exact": 7179,
+   "mismatch": 0,
+   "volume_exact": 7179,
+   "first": "2026-11-20 13:59:00",
+   "last": "2026-11-27 13:59:00",
+   "mismatch_examples": []
+  },
+  "XAUUSD_W1": {
+   "compared": 5,
+   "exact": 5,
+   "mismatch": 0,
+   "volume_exact": 5,
+   "first": "2026-11-06 00:00:00",
+   "last": "2026-12-04 00:00:00",
+   "mismatch_examples": []
+  },
+  "XAUUSD_D1": {
+   "compared": 34,
+   "exact": 34,
+   "mismatch": 0,
+   "volume_exact": 34,
+   "first": "2026-11-01 00:00:00",
+   "last": "2026-12-09 00:00:00",
+   "mismatch_examples": []
+  },
+  "XAUUSD_H4": {
+   "compared": 176,
+   "exact": 176,
+   "mismatch": 0,
+   "volume_exact": 176,
+   "first": "2026-11-01 20:00:00",
+   "last": "2026-12-10 08:00:00",
+   "mismatch_examples": []
+  },
+  "XAUUSD_H1": {
+   "compared": 655,
+   "exact": 655,
+   "mismatch": 0,
+   "volume_exact": 655,
+   "first": "2026-11-01 23:00:00",
+   "last": "2026-12-10 13:00:00",
+   "mismatch_examples": []
+  },
+  "XAUUSD_M15": {
+   "compared": 2617,
+   "exact": 2617,
+   "mismatch": 0,
+   "volume_exact": 2617,
+   "first": "2026-11-01 23:00:00",
+   "last": "2026-12-10 13:45:00",
+   "mismatch_examples": []
+  },
+  "XAUUSD_M30_subbar": {
+   "compared": 222,
+   "exact": 222,
+   "mismatch": 0,
+   "volume_exact": 222,
+   "first": "2026-11-25 13:30:00",
+   "last": "2026-12-02 13:30:00",
+   "mismatch_examples": []
+  },
+  "XAUUSD_M5_subbar": {
+   "compared": 1324,
+   "exact": 1324,
+   "mismatch": 0,
+   "volume_exact": 1324,
+   "first": "2026-11-25 13:55:00",
+   "last": "2026-12-02 13:55:00",
+   "mismatch_examples": []
+  },
+  "XAUUSD_M1_subbar": {
+   "compared": 6616,
+   "exact": 6616,
+   "mismatch": 0,
+   "volume_exact": 6616,
+   "first": "2026-11-25 13:59:00",
+   "last": "2026-12-02 13:59:00",
+   "mismatch_examples": []
+  },
+  "BTCUSDT_W1": {
+   "compared": 1,
+   "exact": 1,
+   "mismatch": 0,
+   "volume_exact": 1,
+   "first": "2026-12-04 00:00:00",
+   "last": "2026-12-04 00:00:00",
+   "mismatch_examples": []
+  },
+  "BTCUSDT_D1": {
+   "compared": 1,
+   "exact": 1,
+   "mismatch": 0,
+   "volume_exact": 1,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 00:00:00",
+   "mismatch_examples": []
+  },
+  "BTCUSDT_H4": {
+   "compared": 6,
+   "exact": 6,
+   "mismatch": 0,
+   "volume_exact": 6,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 20:00:00",
+   "mismatch_examples": []
+  },
+  "BTCUSDT_H1": {
+   "compared": 24,
+   "exact": 24,
+   "mismatch": 0,
+   "volume_exact": 24,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:00:00",
+   "mismatch_examples": []
+  },
+  "BTCUSDT_M15": {
+   "compared": 96,
+   "exact": 96,
+   "mismatch": 0,
+   "volume_exact": 96,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:45:00",
+   "mismatch_examples": []
+  },
+  "BTCUSDT_M5_subbar": {
+   "compared": 288,
+   "exact": 288,
+   "mismatch": 0,
+   "volume_exact": 288,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:55:00",
+   "mismatch_examples": []
+  },
+  "BTCUSDT_M1_subbar": {
+   "compared": 1440,
+   "exact": 1440,
+   "mismatch": 0,
+   "volume_exact": 1440,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:59:00",
+   "mismatch_examples": []
+  },
+  "ETHUSDT_W1": {
+   "compared": 1,
+   "exact": 1,
+   "mismatch": 0,
+   "volume_exact": 1,
+   "first": "2026-12-04 00:00:00",
+   "last": "2026-12-04 00:00:00",
+   "mismatch_examples": []
+  },
+  "ETHUSDT_D1": {
+   "compared": 1,
+   "exact": 1,
+   "mismatch": 0,
+   "volume_exact": 1,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 00:00:00",
+   "mismatch_examples": []
+  },
+  "ETHUSDT_H4": {
+   "compared": 6,
+   "exact": 6,
+   "mismatch": 0,
+   "volume_exact": 4,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 20:00:00",
+   "mismatch_examples": []
+  },
+  "ETHUSDT_H1": {
+   "compared": 24,
+   "exact": 24,
+   "mismatch": 0,
+   "volume_exact": 24,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:00:00",
+   "mismatch_examples": []
+  },
+  "ETHUSDT_M15": {
+   "compared": 96,
+   "exact": 96,
+   "mismatch": 0,
+   "volume_exact": 96,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:45:00",
+   "mismatch_examples": []
+  },
+  "ETHUSDT_M5_subbar": {
+   "compared": 288,
+   "exact": 288,
+   "mismatch": 0,
+   "volume_exact": 288,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:55:00",
+   "mismatch_examples": []
+  },
+  "ETHUSDT_M1_subbar": {
+   "compared": 1440,
+   "exact": 1440,
+   "mismatch": 0,
+   "volume_exact": 1440,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:59:00",
+   "mismatch_examples": []
+  },
+  "SOLUSDT_W1": {
+   "compared": 1,
+   "exact": 1,
+   "mismatch": 0,
+   "volume_exact": 1,
+   "first": "2026-12-04 00:00:00",
+   "last": "2026-12-04 00:00:00",
+   "mismatch_examples": []
+  },
+  "SOLUSDT_D1": {
+   "compared": 1,
+   "exact": 1,
+   "mismatch": 0,
+   "volume_exact": 1,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 00:00:00",
+   "mismatch_examples": []
+  },
+  "SOLUSDT_H4": {
+   "compared": 6,
+   "exact": 6,
+   "mismatch": 0,
+   "volume_exact": 6,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 20:00:00",
+   "mismatch_examples": []
+  },
+  "SOLUSDT_H1": {
+   "compared": 24,
+   "exact": 24,
+   "mismatch": 0,
+   "volume_exact": 24,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:00:00",
+   "mismatch_examples": []
+  },
+  "SOLUSDT_M15": {
+   "compared": 96,
+   "exact": 96,
+   "mismatch": 0,
+   "volume_exact": 96,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:45:00",
+   "mismatch_examples": []
+  },
+  "SOLUSDT_M5_subbar": {
+   "compared": 288,
+   "exact": 288,
+   "mismatch": 0,
+   "volume_exact": 288,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:55:00",
+   "mismatch_examples": []
+  },
+  "SOLUSDT_M1_subbar": {
+   "compared": 1440,
+   "exact": 1440,
+   "mismatch": 0,
+   "volume_exact": 1440,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-09 23:59:00",
+   "mismatch_examples": []
+  }
+ },
+ "saved": [
+  {
+   "symbol": "EURUSD",
+   "tf": "W1",
+   "rows": 1,
+   "first": "2026-12-11 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "EURUSD_W1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "EURUSD",
+   "tf": "D1",
+   "rows": 3,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "EURUSD_D1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "EURUSD",
+   "tf": "H4",
+   "rows": 10,
+   "first": "2026-12-10 08:00:00",
+   "last": "2026-12-11 20:00:00",
+   "file": "EURUSD_H4_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "EURUSD",
+   "tf": "H1",
+   "rows": 33,
+   "first": "2026-12-10 13:00:00",
+   "last": "2026-12-11 21:00:00",
+   "file": "EURUSD_H1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "EURUSD",
+   "tf": "M15",
+   "rows": 129,
+   "first": "2026-12-10 13:45:00",
+   "last": "2026-12-11 21:45:00",
+   "file": "EURUSD_M15_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "EURUSD",
+   "tf": "M30",
+   "rows": 497,
+   "first": "2026-11-27 13:30:00",
+   "last": "2026-12-11 21:30:00",
+   "file": "EURUSD_M30_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "EURUSD",
+   "tf": "M5",
+   "rows": 2977,
+   "first": "2026-11-27 13:55:00",
+   "last": "2026-12-11 21:55:00",
+   "file": "EURUSD_M5_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "EURUSD",
+   "tf": "M1",
+   "rows": 14868,
+   "first": "2026-11-27 13:59:00",
+   "last": "2026-12-11 21:59:00",
+   "file": "EURUSD_M1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDJPY",
+   "tf": "W1",
+   "rows": 1,
+   "first": "2026-12-11 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "USDJPY_W1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDJPY",
+   "tf": "D1",
+   "rows": 3,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "USDJPY_D1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDJPY",
+   "tf": "H4",
+   "rows": 10,
+   "first": "2026-12-10 08:00:00",
+   "last": "2026-12-11 20:00:00",
+   "file": "USDJPY_H4_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDJPY",
+   "tf": "H1",
+   "rows": 33,
+   "first": "2026-12-10 13:00:00",
+   "last": "2026-12-11 21:00:00",
+   "file": "USDJPY_H1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDJPY",
+   "tf": "M15",
+   "rows": 129,
+   "first": "2026-12-10 13:45:00",
+   "last": "2026-12-11 21:45:00",
+   "file": "USDJPY_M15_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDJPY",
+   "tf": "M30",
+   "rows": 497,
+   "first": "2026-11-27 13:30:00",
+   "last": "2026-12-11 21:30:00",
+   "file": "USDJPY_M30_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDJPY",
+   "tf": "M5",
+   "rows": 2977,
+   "first": "2026-11-27 13:55:00",
+   "last": "2026-12-11 21:55:00",
+   "file": "USDJPY_M5_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDJPY",
+   "tf": "M1",
+   "rows": 14864,
+   "first": "2026-11-27 13:59:00",
+   "last": "2026-12-11 21:59:00",
+   "file": "USDJPY_M1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "GBPUSD",
+   "tf": "W1",
+   "rows": 1,
+   "first": "2026-12-11 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "GBPUSD_W1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "GBPUSD",
+   "tf": "D1",
+   "rows": 3,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "GBPUSD_D1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "GBPUSD",
+   "tf": "H4",
+   "rows": 10,
+   "first": "2026-12-10 08:00:00",
+   "last": "2026-12-11 20:00:00",
+   "file": "GBPUSD_H4_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "GBPUSD",
+   "tf": "H1",
+   "rows": 33,
+   "first": "2026-12-10 13:00:00",
+   "last": "2026-12-11 21:00:00",
+   "file": "GBPUSD_H1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "GBPUSD",
+   "tf": "M15",
+   "rows": 129,
+   "first": "2026-12-10 13:45:00",
+   "last": "2026-12-11 21:45:00",
+   "file": "GBPUSD_M15_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "GBPUSD",
+   "tf": "M30",
+   "rows": 497,
+   "first": "2026-11-27 13:30:00",
+   "last": "2026-12-11 21:30:00",
+   "file": "GBPUSD_M30_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "GBPUSD",
+   "tf": "M5",
+   "rows": 2977,
+   "first": "2026-11-27 13:55:00",
+   "last": "2026-12-11 21:55:00",
+   "file": "GBPUSD_M5_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "GBPUSD",
+   "tf": "M1",
+   "rows": 14842,
+   "first": "2026-11-27 13:59:00",
+   "last": "2026-12-11 21:59:00",
+   "file": "GBPUSD_M1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "AUDUSD",
+   "tf": "W1",
+   "rows": 1,
+   "first": "2026-12-11 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "AUDUSD_W1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "AUDUSD",
+   "tf": "D1",
+   "rows": 3,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "AUDUSD_D1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "AUDUSD",
+   "tf": "H4",
+   "rows": 10,
+   "first": "2026-12-10 08:00:00",
+   "last": "2026-12-11 20:00:00",
+   "file": "AUDUSD_H4_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "AUDUSD",
+   "tf": "H1",
+   "rows": 33,
+   "first": "2026-12-10 13:00:00",
+   "last": "2026-12-11 21:00:00",
+   "file": "AUDUSD_H1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "AUDUSD",
+   "tf": "M15",
+   "rows": 129,
+   "first": "2026-12-10 13:45:00",
+   "last": "2026-12-11 21:45:00",
+   "file": "AUDUSD_M15_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "AUDUSD",
+   "tf": "M30",
+   "rows": 497,
+   "first": "2026-11-27 13:30:00",
+   "last": "2026-12-11 21:30:00",
+   "file": "AUDUSD_M30_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "AUDUSD",
+   "tf": "M5",
+   "rows": 2977,
+   "first": "2026-11-27 13:55:00",
+   "last": "2026-12-11 21:55:00",
+   "file": "AUDUSD_M5_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "AUDUSD",
+   "tf": "M1",
+   "rows": 14858,
+   "first": "2026-11-27 13:59:00",
+   "last": "2026-12-11 21:59:00",
+   "file": "AUDUSD_M1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDCAD",
+   "tf": "W1",
+   "rows": 1,
+   "first": "2026-12-11 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "USDCAD_W1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDCAD",
+   "tf": "D1",
+   "rows": 3,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "USDCAD_D1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDCAD",
+   "tf": "H4",
+   "rows": 10,
+   "first": "2026-12-10 08:00:00",
+   "last": "2026-12-11 20:00:00",
+   "file": "USDCAD_H4_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDCAD",
+   "tf": "H1",
+   "rows": 33,
+   "first": "2026-12-10 13:00:00",
+   "last": "2026-12-11 21:00:00",
+   "file": "USDCAD_H1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDCAD",
+   "tf": "M15",
+   "rows": 129,
+   "first": "2026-12-10 13:45:00",
+   "last": "2026-12-11 21:45:00",
+   "file": "USDCAD_M15_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDCAD",
+   "tf": "M30",
+   "rows": 497,
+   "first": "2026-11-27 13:30:00",
+   "last": "2026-12-11 21:30:00",
+   "file": "USDCAD_M30_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDCAD",
+   "tf": "M5",
+   "rows": 2976,
+   "first": "2026-11-27 13:55:00",
+   "last": "2026-12-11 21:55:00",
+   "file": "USDCAD_M5_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "USDCAD",
+   "tf": "M1",
+   "rows": 14835,
+   "first": "2026-11-27 13:59:00",
+   "last": "2026-12-11 21:59:00",
+   "file": "USDCAD_M1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "XAUUSD",
+   "tf": "W1",
+   "rows": 1,
+   "first": "2026-12-11 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "XAUUSD_W1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "XAUUSD",
+   "tf": "D1",
+   "rows": 3,
+   "first": "2026-12-09 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "XAUUSD_D1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "XAUUSD",
+   "tf": "H4",
+   "rows": 10,
+   "first": "2026-12-10 08:00:00",
+   "last": "2026-12-11 20:00:00",
+   "file": "XAUUSD_H4_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "XAUUSD",
+   "tf": "H1",
+   "rows": 32,
+   "first": "2026-12-10 13:00:00",
+   "last": "2026-12-11 21:00:00",
+   "file": "XAUUSD_H1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "XAUUSD",
+   "tf": "M15",
+   "rows": 125,
+   "first": "2026-12-10 13:45:00",
+   "last": "2026-12-11 21:45:00",
+   "file": "XAUUSD_M15_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "XAUUSD",
+   "tf": "M30",
+   "rows": 339,
+   "first": "2026-12-02 13:30:00",
+   "last": "2026-12-11 21:30:00",
+   "file": "XAUUSD_M30_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "XAUUSD",
+   "tf": "M5",
+   "rows": 2029,
+   "first": "2026-12-02 13:55:00",
+   "last": "2026-12-11 21:55:00",
+   "file": "XAUUSD_M5_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "XAUUSD",
+   "tf": "M1",
+   "rows": 10141,
+   "first": "2026-12-02 13:59:00",
+   "last": "2026-12-11 21:59:00",
+   "file": "XAUUSD_M1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "tf": "W1",
+   "rows": 1,
+   "first": "2026-12-11 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "BTCUSDT_W1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "tf": "D1",
+   "rows": 3,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 00:00:00",
+   "file": "BTCUSDT_D1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "tf": "H4",
+   "rows": 18,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 20:00:00",
+   "file": "BTCUSDT_H4_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "tf": "H1",
+   "rows": 72,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:00:00",
+   "file": "BTCUSDT_H1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "tf": "M15",
+   "rows": 288,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:45:00",
+   "file": "BTCUSDT_M15_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "tf": "M5",
+   "rows": 864,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:55:00",
+   "file": "BTCUSDT_M5_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "tf": "M1",
+   "rows": 4320,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:59:00",
+   "file": "BTCUSDT_M1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "tf": "W1",
+   "rows": 1,
+   "first": "2026-12-11 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "ETHUSDT_W1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "tf": "D1",
+   "rows": 3,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 00:00:00",
+   "file": "ETHUSDT_D1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "tf": "H4",
+   "rows": 18,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 20:00:00",
+   "file": "ETHUSDT_H4_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "tf": "H1",
+   "rows": 72,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:00:00",
+   "file": "ETHUSDT_H1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "tf": "M15",
+   "rows": 288,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:45:00",
+   "file": "ETHUSDT_M15_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "tf": "M5",
+   "rows": 864,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:55:00",
+   "file": "ETHUSDT_M5_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "tf": "M1",
+   "rows": 4320,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:59:00",
+   "file": "ETHUSDT_M1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "tf": "W1",
+   "rows": 1,
+   "first": "2026-12-11 00:00:00",
+   "last": "2026-12-11 00:00:00",
+   "file": "SOLUSDT_W1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "tf": "D1",
+   "rows": 3,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 00:00:00",
+   "file": "SOLUSDT_D1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "tf": "H4",
+   "rows": 18,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 20:00:00",
+   "file": "SOLUSDT_H4_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "tf": "H1",
+   "rows": 72,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:00:00",
+   "file": "SOLUSDT_H1_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "tf": "M15",
+   "rows": 288,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:45:00",
+   "file": "SOLUSDT_M15_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "tf": "M5",
+   "rows": 864,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:55:00",
+   "file": "SOLUSDT_M5_refresh_2026-12-13.csv"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "tf": "M1",
+   "rows": 4320,
+   "first": "2026-12-10 00:00:00",
+   "last": "2026-12-12 23:59:00",
+   "file": "SOLUSDT_M1_refresh_2026-12-13.csv"
+  }
+ ]
+}

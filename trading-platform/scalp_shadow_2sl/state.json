@@ -1,0 +1,27 @@
+{
+  "strategy": "m5_ema9_retest_trail05_05 all-entries 2sl-daystop scaling-lot",
+  "start": "2026-12-15",
+  "capital_start": 100.0,
+  "equity": 102.81,
+  "n_trades": 30,
+  "wins": 22,
+  "win_pct": 73.3,
+  "total_pnl_usd": 2.81,
+  "trigger_days": 4,
+  "ruin_stop": false,
+  "last_trade": {
+    "symbol": "XAUUSD",
+    "direction": "SHORT",
+    "entry_time": "2026-12-18 08:50:00",
+    "exit_time": "2026-12-18 09:00:00",
+    "entry": 3666.725,
+    "sl_dist": 3.3553423809853484,
+    "R": 0.20037561988228303,
+    "is_sl": false,
+    "lot": 0.01,
+    "pnl_usd_001": 0.6723,
+    "pnl_usd": 0.6723,
+    "equity_before": 102.39
+  },
+  "judge": "100+ closed trades (~1 month at ~5/day); expectancy, $/week, win rate; demo/paper only"
+}

@@ -1,0 +1,458 @@
+{
+ "config": "donchian20_w1|swing_trail",
+ "worst": {
+  "oos": [
+   {
+    "month": "2021-12",
+    "ret": -0.11056574261535063,
+    "equity": 19627.04596409783,
+    "n_exiting": 2,
+    "exiting_pnl": 207.78407004356245,
+    "exiting": [
+     {
+      "symbol": "AUDUSD",
+      "dir": -1,
+      "r_net": -1.01,
+      "regime": "bear",
+      "vol": "mid_vol"
+     },
+     {
+      "symbol": "USDJPY",
+      "dir": 1,
+      "r_net": 3.11,
+      "regime": "range",
+      "vol": "mid_vol"
+     }
+    ],
+    "n_open_at_end": 3,
+    "open_symbols": [
+     "SOL",
+     "EURUSD",
+     "GBPUSD"
+    ]
+   },
+   {
+    "month": "2022-01",
+    "ret": -0.0713283126564495,
+    "equity": 18227.081893048155,
+    "n_exiting": 2,
+    "exiting_pnl": 7888.765654252289,
+    "exiting": [
+     {
+      "symbol": "USDJPY",
+      "dir": 1,
+      "r_net": -1.01,
+      "regime": "bull",
+      "vol": "high_vol"
+     },
+     {
+      "symbol": "SOL",
+      "dir": 1,
+      "r_net": 80.73,
+      "regime": "range",
+      "vol": "mid_vol"
+     }
+    ],
+    "n_open_at_end": 4,
+    "open_symbols": [
+     "EURUSD",
+     "GBPUSD",
+     "BTC",
+     "ETH"
+    ]
+   },
+   {
+    "month": "2021-05",
+    "ret": -0.051871585884080855,
+    "equity": 11568.547120959893,
+    "n_exiting": 1,
+    "exiting_pnl": -100.49422286364877,
+    "exiting": [
+     {
+      "symbol": "XAUUSD",
+      "dir": -1,
+      "r_net": -1.0,
+      "regime": "range",
+      "vol": "high_vol"
+     }
+    ],
+    "n_open_at_end": 2,
+    "open_symbols": [
+     "SOL",
+     "USDJPY"
+    ]
+   },
+   {
+    "month": "2026-07",
+    "ret": -0.03452946115608343,
+    "equity": 21500.69084732979,
+    "n_exiting": 1,
+    "exiting_pnl": -222.58115804623532,
+    "exiting": [
+     {
+      "symbol": "USDJPY",
+      "dir": 1,
+      "r_net": -1.01,
+      "regime": "bull",
+      "vol": "low_vol"
+     }
+    ],
+    "n_open_at_end": 4,
+    "open_symbols": [
+     "SOL",
+     "ETH",
+     "USDCAD",
+     "EURUSD"
+    ]
+   },
+   {
+    "month": "2024-04",
+    "ret": -0.03288064144034218,
+    "equity": 19750.60665740069,
+    "n_exiting": 1,
+    "exiting_pnl": 701.0260020472284,
+    "exiting": [
+     {
+      "symbol": "ETH",
+      "dir": 1,
+      "r_net": 3.93,
+      "regime": "range",
+      "vol": "high_vol"
+     }
+    ],
+    "n_open_at_end": 5,
+    "open_symbols": [
+     "BTC",
+     "XAUUSD",
+     "EURUSD",
+     "USDCAD",
+     "USDJPY"
+    ]
+   },
+   {
+    "month": "2023-08",
+    "ret": -0.031846640255727775,
+    "equity": 18146.587614162407,
+    "n_exiting": 3,
+    "exiting_pnl": 49.79847352191414,
+    "exiting": [
+     {
+      "symbol": "USDCAD",
+      "dir": -1,
+      "r_net": -0.75,
+      "regime": "bear",
+      "vol": "low_vol"
+     },
+     {
+      "symbol": "XAUUSD",
+      "dir": 1,
+      "r_net": 0.25,
+      "regime": "range",
+      "vol": "low_vol"
+     },
+     {
+      "symbol": "EURUSD",
+      "dir": 1,
+      "r_net": 0.75,
+      "regime": "range",
+      "vol": "mid_vol"
+     }
+    ],
+    "n_open_at_end": 2,
+    "open_symbols": [
+     "AUDUSD",
+     "XAUUSD"
+    ]
+   },
+   {
+    "month": "2023-06",
+    "ret": -0.028894520591568912,
+    "equity": 18645.40468483778,
+    "n_exiting": 3,
+    "exiting_pnl": -213.68628481459842,
+    "exiting": [
+     {
+      "symbol": "AUDUSD",
+      "dir": -1,
+      "r_net": -1.01,
+      "regime": "bear",
+      "vol": "low_vol"
+     },
+     {
+      "symbol": "ETH",
+      "dir": 1,
+      "r_net": -0.22,
+      "regime": "bull",
+      "vol": "mid_vol"
+     },
+     {
+      "symbol": "USDCAD",
+      "dir": 1,
+      "r_net": 0.09,
+      "regime": "bull",
+      "vol": "high_vol"
+     }
+    ],
+    "n_open_at_end": 4,
+    "open_symbols": [
+     "EURUSD",
+     "XAUUSD",
+     "SOL",
+     "USDCAD"
+    ]
+   },
+   {
+    "month": "2024-07",
+    "ret": -0.028111343858319822,
+    "equity": 19297.605981585275,
+    "n_exiting": 3,
+    "exiting_pnl": 999.3589539463135,
+    "exiting": [
+     {
+      "symbol": "AUDUSD",
+      "dir": 1,
+      "r_net": -0.96,
+      "regime": "bull",
+      "vol": "low_vol"
+     },
+     {
+      "symbol": "USDJPY",
+      "dir": 1,
+      "r_net": 0.33,
+      "regime": "bull",
+      "vol": "low_vol"
+     },
+     {
+      "symbol": "BTC",
+      "dir": 1,
+      "r_net": 6.2,
+      "regime": "bull",
+      "vol": "mid_vol"
+     }
+    ],
+    "n_open_at_end": 3,
+    "open_symbols": [
+     "XAUUSD",
+     "USDCAD",
+     "GBPUSD"
+    ]
+   }
+  ],
+  "is": [
+   {
+    "month": "2020-01",
+    "ret": -0.044870555027829835,
+    "equity": 9020.540918536735,
+    "n_exiting": 3,
+    "exiting_pnl": -273.7836855243729,
+    "exiting": [
+     {
+      "symbol": "AUDUSD",
+      "dir": 1,
+      "r_net": -1.01,
+      "regime": "range",
+      "vol": "low_vol"
+     },
+     {
+      "symbol": "BTC",
+      "dir": -1,
+      "r_net": -1.01,
+      "regime": "range",
+      "vol": "high_vol"
+     },
+     {
+      "symbol": "USDJPY",
+      "dir": 1,
+      "r_net": -0.9,
+      "regime": "bear",
+      "vol": "low_vol"
+     }
+    ],
+    "n_open_at_end": 3,
+    "open_symbols": [
+     "GBPUSD",
+     "ETH",
+     "USDJPY"
+    ]
+   },
+   {
+    "month": "2020-09",
+    "ret": -0.04270664266110867,
+    "equity": 8864.733934925329,
+    "n_exiting": 1,
+    "exiting_pnl": 79.03839830682146,
+    "exiting": [
+     {
+      "symbol": "XAUUSD",
+      "dir": 1,
+      "r_net": 0.92,
+      "regime": "bull",
+      "vol": "mid_vol"
+     }
+    ],
+    "n_open_at_end": 4,
+    "open_symbols": [
+     "AUDUSD",
+     "EURUSD",
+     "ETH",
+     "BTC"
+    ]
+   },
+   {
+    "month": "2020-04",
+    "ret": -0.039673196415879124,
+    "equity": 8709.631366463836,
+    "n_exiting": 1,
+    "exiting_pnl": -85.96994524162918,
+    "exiting": [
+     {
+      "symbol": "BTC",
+      "dir": -1,
+      "r_net": -1.01,
+      "regime": "bear",
+      "vol": "high_vol"
+     }
+    ],
+    "n_open_at_end": 3,
+    "open_symbols": [
+     "AUDUSD",
+     "USDCAD",
+     "GBPUSD"
+    ]
+   },
+   {
+    "month": "2016-05",
+    "ret": -0.034277855327955686,
+    "equity": 9514.20460609509,
+    "n_exiting": 0,
+    "exiting_pnl": 0.0,
+    "exiting": [],
+    "n_open_at_end": 3,
+    "open_symbols": [
+     "XAUUSD",
+     "USDJPY",
+     "AUDUSD"
+    ]
+   },
+   {
+    "month": "2019-07",
+    "ret": -0.030796317370185063,
+    "equity": 9573.86344771798,
+    "n_exiting": 1,
+    "exiting_pnl": -36.93815386039956,
+    "exiting": [
+     {
+      "symbol": "ETH",
+      "dir": 1,
+      "r_net": -0.4,
+      "regime": "bull",
+      "vol": "mid_vol"
+     }
+    ],
+    "n_open_at_end": 4,
+    "open_symbols": [
+     "BTC",
+     "USDJPY",
+     "XAUUSD",
+     "USDCAD"
+    ]
+   },
+   {
+    "month": "2020-02",
+    "ret": -0.02809436858063738,
+    "equity": 8767.114517174643,
+    "n_exiting": 5,
+    "exiting_pnl": -375.3005706884337,
+    "exiting": [
+     {
+      "symbol": "EURUSD",
+      "dir": -1,
+      "r_net": -1.01,
+      "regime": "bear",
+      "vol": "low_vol"
+     },
+     {
+      "symbol": "ETH",
+      "dir": 1,
+      "r_net": -1.01,
+      "regime": "bull",
+      "vol": "high_vol"
+     },
+     {
+      "symbol": "USDJPY",
+      "dir": 1,
+      "r_net": -1.01,
+      "regime": "range",
+      "vol": "low_vol"
+     },
+     {
+      "symbol": "ETH",
+      "dir": -1,
+      "r_net": -1.01,
+      "regime": "range",
+      "vol": "mid_vol"
+     },
+     {
+      "symbol": "GBPUSD",
+      "dir": 1,
+      "r_net": -0.06,
+      "regime": "range",
+      "vol": "high_vol"
+     }
+    ],
+    "n_open_at_end": 1,
+    "open_symbols": [
+     "AUDUSD"
+    ]
+   },
+   {
+    "month": "2019-09",
+    "ret": -0.023389927030618016,
+    "equity": 9491.253457511566,
+    "n_exiting": 2,
+    "exiting_pnl": 289.57183545019745,
+    "exiting": [
+     {
+      "symbol": "GBPUSD",
+      "dir": -1,
+      "r_net": -1.01,
+      "regime": "bear",
+      "vol": "mid_vol"
+     },
+     {
+      "symbol": "BTC",
+      "dir": 1,
+      "r_net": 4.07,
+      "regime": "range",
+      "vol": "mid_vol"
+     }
+    ],
+    "n_open_at_end": 2,
+    "open_symbols": [
+     "XAUUSD",
+     "AUDUSD"
+    ]
+   },
+   {
+    "month": "2017-01",
+    "ret": -0.022539684371765224,
+    "equity": 9489.725501259254,
+    "n_exiting": 1,
+    "exiting_pnl": -77.06043454522825,
+    "exiting": [
+     {
+      "symbol": "AUDUSD",
+      "dir": -1,
+      "r_net": -0.8,
+      "regime": "range",
+      "vol": "low_vol"
+     }
+    ],
+    "n_open_at_end": 1,
+    "open_symbols": [
+     "XAUUSD"
+    ]
+   }
+  ]
+ }
+}

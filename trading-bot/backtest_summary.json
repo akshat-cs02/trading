@@ -1,0 +1,30 @@
+{
+ "v1": {
+  "version": "v1",
+  "total_days": 364,
+  "signals": 195,
+  "calls": 96,
+  "puts": 99,
+  "no_trade": 169,
+  "wins": 84,
+  "accuracy": 43.1,
+  "call_accuracy": 46.9,
+  "put_accuracy": 39.4,
+  "wrong": 111,
+  "wrong_on_flat_days": 35
+ },
+ "v2": {
+  "version": "v2_improved",
+  "total_days": 364,
+  "signals": 179,
+  "calls": 102,
+  "puts": 77,
+  "no_trade": 185,
+  "wins": 74,
+  "accuracy": 41.3,
+  "call_accuracy": 44.1,
+  "put_accuracy": 37.7,
+  "wrong": 105,
+  "wrong_on_flat_days": 37
+ }
+}

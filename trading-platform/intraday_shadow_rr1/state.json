@@ -1,0 +1,30 @@
+{
+  "strategy": "or_london_m15_fix30_rr1 combined_first1_liq scaling-lot",
+  "start": "2026-12-14",
+  "capital_start": 100.0,
+  "equity": 107.86,
+  "n_trades": 5,
+  "wins": 4,
+  "win_pct": 80.0,
+  "total_pnl_usd": 7.86,
+  "ruin_stop": false,
+  "last_trade": {
+    "symbol": "USDJPY",
+    "direction": "LONG",
+    "signal_time": "2026-12-18 08:45:00",
+    "entry_time": "2026-12-18 09:00:00",
+    "exit_time": "2026-12-18 13:45:00",
+    "entry": 161.373,
+    "sl": 161.07299999999998,
+    "tp": 161.673,
+    "exit": 161.673,
+    "reason": "tp",
+    "pnl_usd": 1.8555974095860865,
+    "risk_usd": 1.8625095453614908,
+    "equity_before": 106.0,
+    "lot": 0.01,
+    "pnl_usd_001": 1.8556,
+    "equity_after": 107.86
+  },
+  "judge": "30-50 closed trades; expectancy and $/week, demo/paper only"
+}

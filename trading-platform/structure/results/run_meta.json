@@ -1,0 +1,5 @@
+{
+ "seed": 42,
+ "oos_start": "2021-01-01",
+ "note": "IS<=2020, OOS>=2021; costs per data_loader.cost_frac; SL-first intrabar; non-overlapping per variant"
+}

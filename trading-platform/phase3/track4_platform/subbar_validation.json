@@ -1,0 +1,390 @@
+{
+ "series": {
+  "AUDUSD_M1": {
+   "rows": 214857,
+   "first": "2026-05-15 20:09:00",
+   "last": "2026-12-11 21:59:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 2906,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "AUDUSD_M30": {
+   "rows": 200496,
+   "first": "2010-11-12 12:30:00",
+   "last": "2026-12-11 21:30:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 4,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "AUDUSD_M5": {
+   "rows": 202976,
+   "first": "2024-03-26 11:50:00",
+   "last": "2026-12-11 21:55:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 134,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "BTCUSDT_M1": {
+   "rows": 280800,
+   "first": "2026-06-01 00:00:00",
+   "last": "2026-12-12 23:59:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 0,
+   "non_monotonic": 0,
+   "dup_merged": 0
+  },
+  "BTCUSDT_M5": {
+   "rows": 978889,
+   "first": "2017-08-17 04:00:00",
+   "last": "2026-12-12 23:55:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 2177,
+   "non_monotonic": 0,
+   "dup_merged": 0
+  },
+  "ETHUSDT_M1": {
+   "rows": 280800,
+   "first": "2026-06-01 00:00:00",
+   "last": "2026-12-12 23:59:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 0,
+   "non_monotonic": 0,
+   "dup_merged": 0
+  },
+  "ETHUSDT_M5": {
+   "rows": 978889,
+   "first": "2017-08-17 04:00:00",
+   "last": "2026-12-12 23:55:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 3632,
+   "non_monotonic": 0,
+   "dup_merged": 0
+  },
+  "EURUSD_M1": {
+   "rows": 214867,
+   "first": "2026-05-18 00:59:00",
+   "last": "2026-12-11 21:59:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 2271,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "EURUSD_M30": {
+   "rows": 200496,
+   "first": "2010-11-15 17:30:00",
+   "last": "2026-12-11 21:30:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 3,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "EURUSD_M5": {
+   "rows": 202976,
+   "first": "2024-03-26 15:15:00",
+   "last": "2026-12-11 21:55:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 141,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "GBPUSD_M1": {
+   "rows": 214841,
+   "first": "2026-05-17 23:51:00",
+   "last": "2026-12-11 21:59:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 2057,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "GBPUSD_M30": {
+   "rows": 200496,
+   "first": "2010-11-15 04:30:00",
+   "last": "2026-12-11 21:30:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 5,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "GBPUSD_M5": {
+   "rows": 202976,
+   "first": "2024-03-26 12:15:00",
+   "last": "2026-12-11 21:55:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 140,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "SOLUSDT_M1": {
+   "rows": 280800,
+   "first": "2026-06-01 00:00:00",
+   "last": "2026-12-12 23:59:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 0,
+   "non_monotonic": 0,
+   "dup_merged": 0
+  },
+  "SOLUSDT_M5": {
+   "rows": 666365,
+   "first": "2020-08-11 06:00:00",
+   "last": "2026-12-12 23:55:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 518,
+   "non_monotonic": 0,
+   "dup_merged": 0
+  },
+  "USDCAD_M1": {
+   "rows": 214834,
+   "first": "2026-05-15 17:50:00",
+   "last": "2026-12-11 21:59:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 2715,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "USDCAD_M30": {
+   "rows": 200496,
+   "first": "2010-11-15 03:30:00",
+   "last": "2026-12-11 21:30:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 4,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "USDCAD_M5": {
+   "rows": 202975,
+   "first": "2024-03-26 13:10:00",
+   "last": "2026-12-11 21:55:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 152,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "USDJPY_M1": {
+   "rows": 214863,
+   "first": "2026-05-18 03:19:00",
+   "last": "2026-12-11 21:59:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 2232,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "USDJPY_M30": {
+   "rows": 200496,
+   "first": "2010-11-12 19:00:00",
+   "last": "2026-12-11 21:30:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 2,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "USDJPY_M5": {
+   "rows": 202976,
+   "first": "2024-03-26 15:55:00",
+   "last": "2026-12-11 21:55:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 122,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "XAUUSD_M1": {
+   "rows": 214145,
+   "first": "2026-05-07 22:59:00",
+   "last": "2026-12-11 21:59:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 3,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "XAUUSD_M30": {
+   "rows": 200472,
+   "first": "2010-02-16 20:30:00",
+   "last": "2026-12-11 21:30:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 354,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  },
+  "XAUUSD_M5": {
+   "rows": 202829,
+   "first": "2024-02-04 23:35:00",
+   "last": "2026-12-11 21:55:00",
+   "nan": 0,
+   "nonpositive": 0,
+   "high_lt_max_oc": 0,
+   "low_gt_min_oc": 0,
+   "high_lt_low": 0,
+   "flat": 2,
+   "non_monotonic": 0,
+   "dup_merged": 1
+  }
+ },
+ "aggregation": {
+  "EURUSD_M5_to_M15": {
+   "compared": 1048,
+   "exact": 1048
+  },
+  "EURUSD_M1_to_M15": {
+   "compared": 1038,
+   "exact": 1038
+  },
+  "USDJPY_M5_to_M15": {
+   "compared": 1048,
+   "exact": 1048
+  },
+  "USDJPY_M1_to_M15": {
+   "compared": 1040,
+   "exact": 1040
+  },
+  "GBPUSD_M5_to_M15": {
+   "compared": 1048,
+   "exact": 1048
+  },
+  "GBPUSD_M1_to_M15": {
+   "compared": 1030,
+   "exact": 1030
+  },
+  "AUDUSD_M5_to_M15": {
+   "compared": 1048,
+   "exact": 1048
+  },
+  "AUDUSD_M1_to_M15": {
+   "compared": 1031,
+   "exact": 1031
+  },
+  "USDCAD_M5_to_M15": {
+   "compared": 1047,
+   "exact": 1047
+  },
+  "USDCAD_M1_to_M15": {
+   "compared": 1028,
+   "exact": 1028
+  },
+  "XAUUSD_M5_to_M15": {
+   "compared": 999,
+   "exact": 999
+  },
+  "XAUUSD_M1_to_M15": {
+   "compared": 999,
+   "exact": 999
+  },
+  "BTC_M5_to_M15": {
+   "compared": 288,
+   "exact": 288
+  },
+  "BTC_M1_to_M15": {
+   "compared": 288,
+   "exact": 288
+  },
+  "ETH_M5_to_M15": {
+   "compared": 288,
+   "exact": 288
+  },
+  "ETH_M1_to_M15": {
+   "compared": 288,
+   "exact": 288
+  },
+  "SOL_M5_to_M15": {
+   "compared": 288,
+   "exact": 288
+  },
+  "SOL_M1_to_M15": {
+   "compared": 288,
+   "exact": 288
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{'symbol': 'EURUSD', 'tf': 'W1', 'bars': 2398, 'first': '1980-12-26', 'last': '2026-12-04', 'swings': 595, 'swings_per_100bars': 24.8, 'bos': 106, 'choch': 82, 'sweeps': 84, 'fvg': 535, 'order_blocks': 287}
+{'symbol': 'EURUSD', 'tf': 'D1', 'bars': 12112, 'first': '1980-12-26', 'last': '2026-12-09', 'swings': 3206, 'swings_per_100bars': 26.5, 'bos': 560, 'choch': 494, 'sweeps': 482, 'fvg': 3360, 'order_blocks': 1305}
+{'symbol': 'EURUSD', 'tf': 'H4', 'bars': 25905, 'first': '2010-11-15', 'last': '2026-12-10', 'swings': 7373, 'swings_per_100bars': 28.5, 'bos': 1112, 'choch': 1021, 'sweeps': 1265, 'fvg': 4272, 'order_blocks': 2923}
+{'symbol': 'USDJPY', 'tf': 'W1', 'bars': 2039, 'first': '1987-11-13', 'last': '2026-12-04', 'swings': 493, 'swings_per_100bars': 24.2, 'bos': 82, 'choch': 60, 'sweeps': 72, 'fvg': 347, 'order_blocks': 237}
+{'symbol': 'USDJPY', 'tf': 'D1', 'bars': 10367, 'first': '1987-11-13', 'last': '2026-12-09', 'swings': 2760, 'swings_per_100bars': 26.6, 'bos': 435, 'choch': 399, 'sweeps': 455, 'fvg': 1777, 'order_blocks': 1215}
+{'symbol': 'USDJPY', 'tf': 'H4', 'bars': 25909, 'first': '2010-11-12', 'last': '2026-12-10', 'swings': 7385, 'swings_per_100bars': 28.5, 'bos': 1028, 'choch': 1038, 'sweeps': 1253, 'fvg': 4248, 'order_blocks': 2839}
+{'symbol': 'GBPUSD', 'tf': 'W1', 'bars': 1702, 'first': '1994-04-29', 'last': '2026-12-04', 'swings': 461, 'swings_per_100bars': 27.1, 'bos': 70, 'choch': 71, 'sweeps': 76, 'fvg': 291, 'order_blocks': 204}
+{'symbol': 'GBPUSD', 'tf': 'D1', 'bars': 8707, 'first': '1994-04-26', 'last': '2026-12-09', 'swings': 2307, 'swings_per_100bars': 26.5, 'bos': 361, 'choch': 377, 'sweeps': 408, 'fvg': 1439, 'order_blocks': 1010}
+{'symbol': 'GBPUSD', 'tf': 'H4', 'bars': 25905, 'first': '2010-11-15', 'last': '2026-12-10', 'swings': 7308, 'swings_per_100bars': 28.2, 'bos': 1111, 'choch': 1034, 'sweeps': 1299, 'fvg': 4120, 'order_blocks': 2947}
+{'symbol': 'AUDUSD', 'tf': 'W1', 'bars': 1704, 'first': '1994-04-15', 'last': '2026-12-04', 'swings': 454, 'swings_per_100bars': 26.6, 'bos': 71, 'choch': 79, 'sweeps': 86, 'fvg': 299, 'order_blocks': 197}
+{'symbol': 'AUDUSD', 'tf': 'D1', 'bars': 8721, 'first': '1994-04-11', 'last': '2026-12-09', 'swings': 2288, 'swings_per_100bars': 26.2, 'bos': 376, 'choch': 350, 'sweeps': 408, 'fvg': 1407, 'order_blocks': 1012}
+{'symbol': 'AUDUSD', 'tf': 'H4', 'bars': 25909, 'first': '2010-11-12', 'last': '2026-12-10', 'swings': 7320, 'swings_per_100bars': 28.3, 'bos': 1059, 'choch': 1131, 'sweeps': 1329, 'fvg': 4368, 'order_blocks': 3017}
+{'symbol': 'USDCAD', 'tf': 'W1', 'bars': 1704, 'first': '1994-04-15', 'last': '2026-12-04', 'swings': 433, 'swings_per_100bars': 25.4, 'bos': 66, 'choch': 60, 'sweeps': 88, 'fvg': 275, 'order_blocks': 213}
+{'symbol': 'USDCAD', 'tf': 'D1', 'bars': 8700, 'first': '1994-04-12', 'last': '2026-12-09', 'swings': 2251, 'swings_per_100bars': 25.9, 'bos': 347, 'choch': 357, 'sweeps': 444, 'fvg': 1370, 'order_blocks': 994}
+{'symbol': 'USDCAD', 'tf': 'H4', 'bars': 25906, 'first': '2010-11-15', 'last': '2026-12-10', 'swings': 7271, 'swings_per_100bars': 28.1, 'bos': 1051, 'choch': 1034, 'sweeps': 1359, 'fvg': 4045, 'order_blocks': 2887}
+{'symbol': 'XAUUSD', 'tf': 'W1', 'bars': 1174, 'first': '2004-06-11', 'last': '2026-12-04', 'swings': 295, 'swings_per_100bars': 25.1, 'bos': 46, 'choch': 45, 'sweeps': 35, 'fvg': 210, 'order_blocks': 153}
+{'symbol': 'XAUUSD', 'tf': 'D1', 'bars': 5831, 'first': '2004-06-11', 'last': '2026-12-09', 'swings': 1555, 'swings_per_100bars': 26.7, 'bos': 249, 'choch': 236, 'sweeps': 234, 'fvg': 1111, 'order_blocks': 722}
+{'symbol': 'XAUUSD', 'tf': 'H4', 'bars': 26915, 'first': '2010-02-16', 'last': '2026-12-10', 'swings': 7768, 'swings_per_100bars': 28.9, 'bos': 1082, 'choch': 1080, 'sweeps': 1345, 'fvg': 4436, 'order_blocks': 2876}
+{'symbol': 'BTC', 'tf': 'W1', 'bars': 486, 'first': '2017-08-18', 'last': '2026-12-04', 'swings': 126, 'swings_per_100bars': 25.9, 'bos': 18, 'choch': 19, 'sweeps': 13, 'fvg': 82, 'order_blocks': 47}
+{'symbol': 'BTC', 'tf': 'D1', 'bars': 3402, 'first': '2017-08-17', 'last': '2026-12-09', 'swings': 931, 'swings_per_100bars': 27.4, 'bos': 127, 'choch': 137, 'sweeps': 137, 'fvg': 534, 'order_blocks': 359}
+{'symbol': 'BTC', 'tf': 'H4', 'bars': 20394, 'first': '2017-08-17', 'last': '2026-12-09', 'swings': 5880, 'swings_per_100bars': 28.8, 'bos': 723, 'choch': 803, 'sweeps': 983, 'fvg': 2752, 'order_blocks': 2018}
+{'symbol': 'ETH', 'tf': 'W1', 'bars': 486, 'first': '2017-08-18', 'last': '2026-12-04', 'swings': 122, 'swings_per_100bars': 25.1, 'bos': 15, 'choch': 23, 'sweeps': 15, 'fvg': 91, 'order_blocks': 49}
+{'symbol': 'ETH', 'tf': 'D1', 'bars': 3402, 'first': '2017-08-17', 'last': '2026-12-09', 'swings': 931, 'swings_per_100bars': 27.4, 'bos': 110, 'choch': 135, 'sweeps': 150, 'fvg': 523, 'order_blocks': 369}
+{'symbol': 'ETH', 'tf': 'H4', 'bars': 20394, 'first': '2017-08-17', 'last': '2026-12-09', 'swings': 5801, 'swings_per_100bars': 28.4, 'bos': 721, 'choch': 793, 'sweeps': 966, 'fvg': 2952, 'order_blocks': 2022}
+{'symbol': 'SOL', 'tf': 'W1', 'bars': 330, 'first': '2020-08-14', 'last': '2026-12-04', 'swings': 87, 'swings_per_100bars': 26.4, 'bos': 14, 'choch': 9, 'sweeps': 18, 'fvg': 63, 'order_blocks': 33}
+{'symbol': 'SOL', 'tf': 'D1', 'bars': 2312, 'first': '2020-08-11', 'last': '2026-12-09', 'swings': 633, 'swings_per_100bars': 27.4, 'bos': 80, 'choch': 99, 'sweeps': 113, 'fvg': 355, 'order_blocks': 239}
+{'symbol': 'SOL', 'tf': 'H4', 'bars': 13871, 'first': '2020-08-11', 'last': '2026-12-09', 'swings': 3798, 'swings_per_100bars': 27.4, 'bos': 541, 'choch': 534, 'sweeps': 636, 'fvg': 2048, 'order_blocks': 1453}
+split  status 
+IS     filled     6740
+       open       1206
+       touched    1042
+OOS    filled     2096
+       open        417
+       touched     322
+dtype: int64
+D1 19582
+H4 71561
+   tf split    kind  levels  touch_rate  resolved  bounce_rate  unresolved_rate
+0  D1    IS  random    5865    0.595737      3494     0.601889         0.000000
+1  D1    IS    real    8243    0.554046      4567     0.592730         0.000000
+2  D1   OOS  random    2257    0.602570      1360     0.596324         0.000000
+3  D1   OOS    real    3217    0.571961      1840     0.618478         0.000000
+4  H4    IS  random   16041    0.632130     10138     0.591241         0.000197
+5  H4    IS    real   22918    0.606379     13896     0.584845         0.000072
+6  H4   OOS  random   13389    0.616551      8253     0.602326         0.000242
+7  H4   OOS    real   19213    0.595170     11432     0.605056         0.000262
+sens 2 0.15
+sens 2 0.25
+sens 2 0.4
+sens 3 0.15
+sens 3 0.25
+sens 3 0.4
+sens 5 0.15
+sens 5 0.25
+sens 5 0.4
+   split     dimension  bucket  resolved  bounce_rate
+0     IS    age_bucket    <=50      9581     0.580524
+1     IS    age_bucket  51-150      5229     0.591318
+2     IS    age_bucket    >150      3653     0.596770
+3    OOS    age_bucket    <=50      6825     0.598388
+4    OOS    age_bucket  51-150      3813     0.615788
+5    OOS    age_bucket    >150      2634     0.616173
+6     IS  touch_bucket       2      5385     0.591458
+7     IS  touch_bucket       3      4260     0.575352
+8     IS  touch_bucket      4+      8818     0.589476
+9    OOS  touch_bucket       2      3927     0.625159
+10   OOS  touch_bucket       3      3051     0.606031
+11   OOS  touch_bucket      4+      6294     0.595964
+ideas EURUSD D1
+ideas EURUSD H4
+ideas USDJPY D1
+ideas USDJPY H4
+ideas GBPUSD D1
+ideas GBPUSD H4
+ideas AUDUSD D1
+ideas AUDUSD H4
+ideas USDCAD D1
+ideas USDCAD H4
+ideas XAUUSD D1
+ideas XAUUSD H4
+ideas BTC D1
+ideas BTC H4
+ideas ETH D1
+ideas ETH H4
+ideas SOL D1
+ideas SOL H4
+                  group     tf split  trades  win_rate     exp_r  median_r      total_r  avg_cost_r   tp_rate  timeout_rate
+0      bos_continuation     D1    IS    2703  0.424713  0.033466 -1.009427    90.457412    0.016427  0.403626      0.035146
+1      bos_continuation     D1   OOS     981  0.439348  0.056338 -1.010389    55.267553    0.022379  0.410805      0.037717
+2      bos_continuation     H4    IS    6811  0.419175 -0.009764 -1.026288   -66.503552    0.047359  0.399207      0.032154
+3      bos_continuation     H4   OOS    5644  0.413182 -0.035879 -1.028656  -202.502212    0.057339  0.389440      0.038979
+4          donchian_all     D1    IS    2028  0.362919  0.061187 -1.011312   124.087229    0.016747  0.355030      0.010848
+5          donchian_all     D1   OOS     786  0.348601  0.008401 -1.014802     6.603171    0.022685  0.335878      0.015267
+6          donchian_all     H4    IS    5131  0.337946 -0.040130 -1.032307  -205.909127    0.047090  0.332294      0.006821
+7          donchian_all     H4   OOS    4329  0.347655 -0.019136 -1.034297   -82.840651    0.056895  0.340725      0.012012
+8   donchian_compressed     D1    IS     915  0.379235  0.112394 -1.013476   102.840765    0.019818  0.374863      0.005464
+9   donchian_compressed     D1   OOS     376  0.367021  0.067159 -1.018920    25.251809    0.025980  0.361702      0.005319
+10  donchian_compressed     H4    IS    2073  0.335263 -0.052944 -1.039670  -109.752703    0.056325  0.333816      0.001447
+11  donchian_compressed     H4   OOS    1633  0.352113 -0.012363 -1.042752   -20.189130    0.068825  0.351500      0.001837
+12    donchian_expanded     D1    IS     755  0.349669  0.019985 -1.009648    15.088506    0.013636  0.339073      0.015894
+13    donchian_expanded     D1   OOS     252  0.337302 -0.031119 -1.011108    -7.842002    0.017112  0.313492      0.031746
+14    donchian_expanded     H4    IS    2127  0.335214 -0.047043 -1.028036  -100.060031    0.039277  0.324401      0.012694
+15    donchian_expanded     H4   OOS    1756  0.351367 -0.001518 -1.028626    -2.665119    0.046175  0.339408      0.021071
+16         donchian_mid     D1    IS     684  0.350877  0.020498 -1.011935    14.020646    0.016637  0.343567      0.008772
+17         donchian_mid     D1   OOS     252  0.376984  0.101742 -1.015173    25.639099    0.022728  0.369048      0.011905
+18         donchian_mid     H4    IS    1826  0.328587 -0.063993 -1.034038  -116.851565    0.046759  0.324206      0.005476
+19         donchian_mid     H4   OOS    1561  0.335682 -0.053824 -1.036337   -84.019576    0.057351  0.330557      0.007687
+20        fvg_formation     D1    IS    4026  0.431446  0.032025 -1.008519   128.933675    0.021417  0.398410      0.053403
+21        fvg_formation     D1   OOS    1418  0.442172  0.054445 -1.009609    77.202627    0.028363  0.399859      0.066996
+22        fvg_formation     H4    IS    9037  0.419055 -0.046076 -1.023647  -416.389878    0.072256  0.377891      0.068275
+23        fvg_formation     H4   OOS    7612  0.414740 -0.053966 -1.026410  -410.785667    0.073296  0.377036      0.062533
+24           fvg_retest     D1    IS    4099  0.404977 -0.030604 -1.013414  -125.444055    0.035027  0.391071      0.021713
+25           fvg_retest     D1   OOS    1477  0.417062 -0.006313 -1.016426    -9.324284    0.044891  0.404875      0.021666
+26           fvg_retest     H4    IS    9283  0.409997 -0.075651 -1.033538  -702.270752    0.089425  0.391899      0.030163
+27           fvg_retest     H4   OOS    7772  0.392563 -0.135709 -1.041185 -1054.728967    0.108802  0.374164      0.031009
+28       sweep_reversal     D1    IS    1760  0.365341 -0.140929 -1.019603  -248.034777    0.041856  0.359091      0.007955
+29       sweep_reversal     D1   OOS     728  0.343407 -0.191978 -1.027039  -139.760302    0.048473  0.339286      0.009615
+30       sweep_reversal     H4    IS    4547  0.356499 -0.210730 -1.050009  -958.189186    0.093698  0.346602      0.013855
+31       sweep_reversal     H4   OOS    4062  0.363614 -0.207081 -1.055264  -841.161812    0.113933  0.356721      0.012063
+32     bos_continuation  D1+H4    IS    9514  0.420748  0.002518 -1.013747    23.953860    0.038571  0.400462      0.033004
+33     bos_continuation  D1+H4   OOS    6625  0.417057 -0.022224 -1.021764  -147.234659    0.052162  0.392604      0.038792
+34         donchian_all  D1+H4    IS    7159  0.345020 -0.011429 -1.019867   -81.821898    0.038494  0.338734      0.007962
+35         donchian_all  D1+H4   OOS    5115  0.347801 -0.014905 -1.028868   -76.237480    0.051638  0.339980      0.012512
+36  donchian_compressed  D1+H4    IS    2988  0.348728 -0.002313 -1.022915    -6.911938    0.045146  0.346386      0.002677
+37  donchian_compressed  D1+H4   OOS    2009  0.354903  0.002520 -1.032439     5.062679    0.060807  0.353410      0.002489
+38    donchian_expanded  D1+H4    IS    2882  0.339001 -0.029484 -1.017261   -84.971525    0.032559  0.328244      0.013532
+39    donchian_expanded  D1+H4   OOS    2008  0.349602 -0.005233 -1.024611   -10.507121    0.042527  0.336155      0.022410
+40         donchian_mid  D1+H4    IS    2510  0.334661 -0.040968 -1.021805  -102.830919    0.038550  0.329482      0.006375
+41         donchian_mid  D1+H4   OOS    1813  0.341423 -0.032201 -1.031278   -58.380477    0.052539  0.335907      0.008274
+42        fvg_formation  D1+H4    IS   13063  0.422874 -0.022005 -1.013174  -287.456203    0.056587  0.384215      0.063691
+43        fvg_formation  D1+H4   OOS    9030  0.419048 -0.036942 -1.020000  -333.583040    0.066240  0.380620      0.063234
+44           fvg_retest  D1+H4    IS   13382  0.408459 -0.061853 -1.021467  -827.714807    0.072763  0.391645      0.027574
+45           fvg_retest  D1+H4   OOS    9249  0.396475 -0.115045 -1.032732 -1064.053251    0.098596  0.379068      0.029517
+46       sweep_reversal  D1+H4    IS    6307  0.358966 -0.191252 -1.034368 -1206.223963    0.079231  0.350087      0.012209
+47       sweep_reversal  D1+H4   OOS    4790  0.360543 -0.204785 -1.046808  -980.922114    0.103984  0.354071      0.011691
+                  group  tf split      n  mean_fwd10_atr  median_fwd10_atr
+0      bos_continuation  D1    IS   3860        0.114145          0.054473
+1      bos_continuation  D1   OOS   1358        0.085489          0.065161
+2      bos_continuation  H4    IS   9272        0.054927         -0.013002
+3      bos_continuation  H4   OOS   7608        0.058746         -0.028254
+4          donchian_all  D1    IS   3878        0.209142          0.137699
+5          donchian_all  D1   OOS   1314        0.074977         -0.035608
+6          donchian_all  H4    IS   8696        0.052683         -0.034932
+7          donchian_all  H4   OOS   7057        0.009740         -0.072071
+8   donchian_compressed  D1    IS   1592        0.325801          0.256443
+9   donchian_compressed  D1   OOS    595        0.056584          0.032178
+10  donchian_compressed  H4    IS   3110        0.119246          0.000000
+11  donchian_compressed  H4   OOS   2410       -0.004980         -0.069318
+12    donchian_expanded  D1    IS   1266        0.058535          0.052567
+13    donchian_expanded  D1   OOS    376       -0.026120         -0.204292
+14    donchian_expanded  H4    IS   3167        0.029793         -0.033919
+15    donchian_expanded  H4   OOS   2524        0.050727         -0.086862
+16         donchian_mid  D1    IS   1020        0.213993          0.095040
+17         donchian_mid  D1   OOS    343        0.217706          0.063973
+18         donchian_mid  H4    IS   2419       -0.002927         -0.089710
+19         donchian_mid  H4   OOS   2123       -0.022278         -0.068764
+20        fvg_formation  D1    IS   8811        0.166442          0.077869
+21        fvg_formation  D1   OOS   2817        0.104898          0.085847
+22        fvg_formation  H4    IS  17410        0.061485         -0.016088
+23        fvg_formation  H4   OOS  14794        0.040419         -0.015014
+24           fvg_retest  D1    IS   6070        0.091769          0.051358
+25           fvg_retest  D1   OOS   1929        0.048689          0.056965
+26           fvg_retest  H4    IS  12529        0.038597          0.012303
+27           fvg_retest  H4   OOS  10627       -0.003728         -0.048974
+28       sweep_reversal  D1    IS   1999       -0.036662          0.020441
+29       sweep_reversal  D1   OOS    810       -0.243266         -0.223435
+30       sweep_reversal  H4    IS   5364       -0.106460         -0.040925
+31       sweep_reversal  H4   OOS   4791       -0.108157         -0.020084
+overlay XAUUSD D1 levels 28 trendlines 6 swings 129 events 37 fvg 106 ob 63
+overlay EURUSD H4 levels 33 trendlines 6 swings 137 events 33 fvg 84 ob 60
+overlay BTC D1 levels 25 trendlines 6 swings 139 events 40 fvg 82 ob 57
+overlay USDJPY W1 levels 27 trendlines 6 swings 124 events 39 fvg 80 ob 57
+overlay GBPUSD D1 levels 23 trendlines 6 swings 140 events 43 fvg 100 ob 57

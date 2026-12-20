@@ -1,0 +1,58 @@
+{
+ "v1": {
+  "version": "v1",
+  "total_days": 492,
+  "signals": 250,
+  "calls": 118,
+  "puts": 132,
+  "no_trade": 242,
+  "wins": 121,
+  "accuracy": 48.4,
+  "call_accuracy": 51.7,
+  "put_accuracy": 45.5,
+  "wrong": 129,
+  "wrong_on_flat_days": 33
+ },
+ "v2_improved": {
+  "version": "v2_improved",
+  "total_days": 492,
+  "signals": 243,
+  "calls": 148,
+  "puts": 95,
+  "no_trade": 249,
+  "wins": 122,
+  "accuracy": 50.2,
+  "call_accuracy": 51.4,
+  "put_accuracy": 48.4,
+  "wrong": 121,
+  "wrong_on_flat_days": 32
+ },
+ "v3_confluence_band800_CALLonly_reconstructed": {
+  "version": "v3_confluence_band800_CALLonly_reconstructed",
+  "total_days": 492,
+  "signals": 19,
+  "calls": 19,
+  "puts": 0,
+  "no_trade": 473,
+  "wins": 11,
+  "accuracy": 57.9,
+  "call_accuracy": 57.9,
+  "put_accuracy": 0,
+  "wrong": 8,
+  "wrong_on_flat_days": 1
+ },
+ "v3_pcr_gt1": {
+  "version": "v3_pcr_gt1",
+  "total_days": 492,
+  "signals": 5,
+  "calls": 5,
+  "puts": 0,
+  "no_trade": 487,
+  "wins": 2,
+  "accuracy": 40.0,
+  "call_accuracy": 40.0,
+  "put_accuracy": 0,
+  "wrong": 3,
+  "wrong_on_flat_days": 0
+ }
+}

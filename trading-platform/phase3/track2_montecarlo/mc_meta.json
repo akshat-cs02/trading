@@ -1,0 +1,7 @@
+{
+  "seed": 20261213,
+  "n_paths": 100000,
+  "horizon": 24,
+  "kill_ret": -0.020874,
+  "start_equity": 10000.0
+}

@@ -1,0 +1,110 @@
+{
+ "breakout": {
+  "trades": 2676,
+  "win_pct": 49.5,
+  "exp_r": -0.009,
+  "final": -0.01,
+  "avg_month_pct": -4.62,
+  "pos_months_pct": 36.0,
+  "worst_month_pct": -100.1,
+  "max_dd_pct": -100.0,
+  "peak": 274.1,
+  "months_counted": 25,
+  "per_sym": {
+   "AUDUSD": -13.5,
+   "BTCUSDT": 153.4,
+   "ETHUSDT": 52.7,
+   "EURUSD": -83.4,
+   "GBPUSD": -70.8,
+   "SOLUSDT": -100.2,
+   "USDCAD": -31.2,
+   "USDJPY": -6.9
+  }
+ },
+ "rotation": {
+  "trades": 3068,
+  "win_pct": 51.4,
+  "exp_r": 0.027,
+  "final": 388.21,
+  "avg_month_pct": 3.74,
+  "pos_months_pct": 46.5,
+  "worst_month_pct": -32.9,
+  "max_dd_pct": -71.5,
+  "peak": 487.21,
+  "months_counted": 71,
+  "per_sym": {
+   "AUDUSD": 33.0,
+   "BTCUSDT": -24.0,
+   "ETHUSDT": 267.0,
+   "EURUSD": -45.0,
+   "GBPUSD": 87.0,
+   "SOLUSDT": 54.6,
+   "USDCAD": 42.0,
+   "USDJPY": 36.0,
+   "XAUUSD": -162.4
+  }
+ },
+ "kronos": {
+  "trades": 2003,
+  "win_pct": 52.2,
+  "exp_r": 0.044,
+  "final": 646.57,
+  "avg_month_pct": 3.43,
+  "pos_months_pct": 52.8,
+  "worst_month_pct": -32.0,
+  "max_dd_pct": -55.4,
+  "peak": 796.57,
+  "months_counted": 72,
+  "per_sym": {
+   "AUDUSD": 9.0,
+   "BTCUSDT": 201.0,
+   "ETHUSDT": 273.0,
+   "EURUSD": -21.0,
+   "GBPUSD": -15.0,
+   "SOLUSDT": 66.6,
+   "USDCAD": 66.0,
+   "USDJPY": -42.0,
+   "XAUUSD": 9.0
+  }
+ },
+ "trend48": {
+  "trades": 2256,
+  "win_pct": 49.5,
+  "exp_r": -0.012,
+  "final": -1.83,
+  "avg_month_pct": -7.88,
+  "pos_months_pct": 30.0,
+  "worst_month_pct": -109.9,
+  "max_dd_pct": -100.9,
+  "peak": 207.65,
+  "months_counted": 20,
+  "per_sym": {
+   "AUDUSD": 9.5,
+   "BTCUSDT": -50.2,
+   "ETHUSDT": -51.4,
+   "EURUSD": -74.9,
+   "GBPUSD": 3.0,
+   "SOLUSDT": 9.2,
+   "USDCAD": 9.6,
+   "USDJPY": 46.4,
+   "XAUUSD": -3.0
+  }
+ },
+ "volmom": {
+  "trades": 8441,
+  "win_pct": 50.4,
+  "exp_r": 0.01,
+  "final": 45.44,
+  "avg_month_pct": 2.47,
+  "pos_months_pct": 40.3,
+  "worst_month_pct": -56.2,
+  "max_dd_pct": -99.8,
+  "peak": 5599.21,
+  "months_counted": 72,
+  "per_sym": {
+   "BTCUSDT": 5329.7,
+   "ETHUSDT": -3025.5,
+   "SOLUSDT": -2358.7
+  }
+ }
+}

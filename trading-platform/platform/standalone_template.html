@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Candlestick Chart — Forex / Gold / Crypto</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#131722;color:#d1d4dc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#top{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 8px;background:#1e222d;border-bottom:1px solid #2a2e39}
+#top select{background:#2a2e39;color:#fff;border:1px solid #363c4e;border-radius:6px;padding:8px 10px;font-size:16px;font-weight:600;min-height:44px}
+#tfs{display:flex;gap:2px}
+#tfs button,#top>button{background:transparent;color:#b2b5be;border:none;border-radius:6px;padding:9px 11px;font-size:14px;min-height:44px;cursor:pointer}
+#tfs button.on{background:#2962ff;color:#fff}
+#top>button.on{background:#2962ff;color:#fff}
+#top>button:active,#tfs button:active{background:#363c4e}
+#top input[type=date]{background:#2a2e39;color:#fff;border:1px solid #363c4e;border-radius:6px;padding:8px;font-size:14px;min-height:44px}
+#main{display:flex}
+#tools{width:52px;flex:0 0 52px;background:#1e222d;border-right:1px solid #2a2e39;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:4px}
+#tools button{width:44px;height:44px;background:transparent;color:#b2b5be;border:none;border-radius:8px;font-size:19px;cursor:pointer}
+#tools button.on{background:#2962ff;color:#fff}
+#tools .sep{width:30px;border-top:1px solid #2a2e39;margin:4px 0}
+#wrap{position:relative;flex:1}
+#legend{position:absolute;top:8px;left:10px;z-index:2;font-size:13px;color:#b2b5be;pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000;max-width:96%}
+#legend b{color:#fff}.up{color:#26a69a}.dn{color:#ef5350}
+canvas{display:block;touch-action:none}
+#replayBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;background:#1e222d;border-top:1px solid #2a2e39}
+#replayBar[hidden]{display:none}
+#replayBar button,#replayBar select{min-height:48px;padding:8px 14px;font-size:15px;border-radius:8px;background:#2a2e39;color:#d1d4dc;border:1px solid #363c4e;cursor:pointer}
+#replayBar button.on{background:#2962ff;color:#fff;border-color:#2962ff}
+#replayBar #skip{background:#2962ff;color:#fff;border-color:#2962ff;font-weight:700;padding:8px 22px}
+#replayBar .modeSeg{display:inline-flex}
+#replayBar .modeSeg button{border-radius:0}
+#replayBar .modeSeg button:first-child{border-radius:8px 0 0 8px}
+#replayBar .modeSeg button:last-child{border-radius:0 8px 8px 0}
+#replayBar input[type=range]{flex:1 1 130px;min-height:48px;accent-color:#2962ff}
+#replayInfo{font-size:13px;color:#d1d4dc;flex-basis:100%}
+#hint{padding:4px 10px;font-size:11px;color:#787b86;background:#1e222d;white-space:nowrap;overflow-x:auto}
+#ovPanel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#1e222d;border-bottom:1px solid #2a2e39}
+#ovPanel[hidden]{display:none}
+#ovPanel button{min-height:44px;padding:8px 13px;font-size:14px;border-radius:8px;background:#2a2e39;color:#d1d4dc;border:1px solid #363c4e;cursor:pointer}
+#ovPanel button.on{background:#2962ff;color:#fff;border-color:#2962ff}
+#ovPanel .ovNote{color:#787b86;font-size:11px;flex-basis:100%}
+</style></head><body>
+<div id="top">
+<select id="sym" title="Symbol"></select>
+<span id="tfs"></span>
+<button id="zoomout" title="Zoom out">−</button>
+<button id="zoomin" title="Zoom in">+</button>
+<button id="autofit" class="on" title="Price scale auto-fit. Drag right price axis to scale manually; double-tap axis to reset.">Auto</button>
+<input type="date" id="jumpDate" title="Jump to date (UTC). In replay, positions just before that date so Play forms its candle.">
+<button id="jumpBtn" title="Jump to date">Go</button>
+<button id="replay" title="Live-forming replay: future bars hidden, current candle forms from lower-timeframe sub-bars">▶ Replay</button>
+<button id="ovBtn" title="Auto overlays + indicators (drawing aids, not signals)">ƒx Indicators</button>
+</div>
+<div id="ovPanel" hidden></div>
+<div id="main">
+<div id="tools">
+<button data-tool="pan" class="tool on" title="Cursor / pan">✋</button>
+<button data-tool="trend" class="tool" title="Trendline (2 tap)">╱</button>
+<button data-tool="hline" class="tool" title="Horizontal line — support/resistance (1 tap)">—</button>
+<button data-tool="zone" class="tool" title="Rectangle / zone (2 tap)">▭</button>
+<div class="sep"></div>
+<button id="del" title="Delete selected line">🗑</button>
+<button id="clear" title="Delete all drawings">✕</button>
+<button id="exportBtn" title="Export drawings JSON">⬇</button>
+<button id="importBtn" title="Import drawings JSON">⬆</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+<div id="wrap"><div id="legend">—</div><canvas id="cv"></canvas></div>
+</div>
+<div id="replayBar" hidden>
+<button id="stepbBar" title="Back one full bar (Shift+←)">⏮ bar</button>
+<button id="stepb" title="Back one sub-bar (←)">‹ sub</button>
+<span class="modeSeg" role="group" aria-label="Replay mode"><button id="modeLive" class="on" title="Live forming: Play advances sub-bar by sub-bar, candle forms like live market">Live forming</button><button id="modeBar" title="Bar-by-bar: Play advances one completed candle at a time">Bar-by-bar</button></span>
+<button id="play" title="Play / pause (Space)">▶ Play</button>
+<button id="skip" title="Skip: complete current candle instantly and jump straight to the next candle (no intrabar movement)">Skip ⏭</button>
+<button id="stepf" title="Forward one sub-bar (→)">sub ›</button>
+<select id="speed" title="Replay speed (steps per second)">
+<option value="0.5">0.5/s</option><option value="1">1/s</option><option value="2">2/s</option>
+<option value="5" selected>5/s</option><option value="10">10/s</option><option value="20">20/s</option>
+</select>
+<input type="range" id="scrub" min="0" max="0" value="0" title="Scrub to a completed bar">
+<span id="replayInfo"></span>
+</div>
+<div id="hint">Drag = pan · Right price axis drag = candle height scale (double-tap = Auto) · Bottom time axis drag = candle width · Pinch/wheel = zoom · Tap candle = OHLC · Replay: Live forming = candle banti hui, Skip = seedha next candle · Times UTC · Drawings isi device par save hoti hain</div>
+<script>
+__SCALE_MATH__
+__OVERLAYS__
+</script>
+<script>
+"use strict";
+const DATA = __DATA__;
+const META = __META__;
+const SM = window.ScaleMath;
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+const AX=64, TIME_H=22, MIN_COUNT=10, MAX_COUNT=2000;
+let sym="XAUUSD",tf="D1",bars=[],view={end:0,count:120},tool="pan";
+let drawings=[],pending=null,selected=-1,cross=null; // cross {x,y,idx}
+let manualScale=null; // {min,max} | null = auto-fit
+let replayOn=false,replayIdx=0,playing=false,playTimer=null;
+let replayMode="live",subCount=0,replayCompleted=true,subInfo=null,notice="";
+/* Auto overlays/indicators (overlays.js inlined above). Drawing aids,
+   not signals: auto S/R no reliable bounce edge vs random; sweep-fade
+   and FVG-retest killed in testing (INDICATORS.md). */
+let ov={ema:true,bollinger:false,donchian:false,rsi:false,macd:false,
+ sr:true,trendlines:false,structure:false,fvg:false,ob:false};
+let ovCache={key:null,data:null};
+const OV_DEFS=[["ema","EMA 9/21/50/200"],["bollinger","Bollinger 20,2"],
+ ["donchian","Donchian 20"],["rsi","RSI 14"],["macd","MACD"],
+ ["sr","Auto S/R"],["trendlines","Auto trendlines"],
+ ["structure","BOS/CHoCH + sweeps"],["fvg","FVG zones"],["ob","Order blocks"]];
+const key=()=> "draw_"+sym+"_"+tf;
+function sanitizeDrawings(list){
+ if(!Array.isArray(list))return[];
+ const out=[];
+ for(const d of list){
+  if(!d||typeof d!=="object")continue;
+  const cc=Number.isFinite(d.cc)?d.cc:null;
+  if(d.type==="hline"&&Number.isFinite(d.p))out.push({type:"hline",p:d.p,cc});
+  else if((d.type==="trend"||d.type==="zone")&&
+    [d.t1,d.p1,d.t2,d.p2].every(Number.isFinite))
+   out.push({type:d.type,t1:d.t1,p1:d.p1,t2:d.t2,p2:d.p2,cc});
+ }
+ return out;
+}
+function loadDraw(){try{drawings=sanitizeDrawings(JSON.parse(localStorage.getItem(key())||"[]"))}catch(e){drawings=[]}selected=-1;pending=null}
+function saveDraw(){try{localStorage.setItem(key(),JSON.stringify(drawings))}catch(e){}}
+function serializeDrawings(){return JSON.stringify({symbol:sym,tf:tf,drawings:drawings},null,2)}
+function parseImportedDrawings(text){
+ const parsed=JSON.parse(text);
+ const list=Array.isArray(parsed)?parsed:parsed.drawings;
+ return{symbol:Array.isArray(parsed)?null:(parsed.symbol||null),
+        tf:Array.isArray(parsed)?null:(parsed.tf||null),
+        drawings:sanitizeDrawings(list)};
+}
+function fmtT(ts){const d=new Date(ts*1000);const p=n=>String(n).padStart(2,"0");
+ return d.getUTCFullYear()+"-"+p(d.getUTCMonth()+1)+"-"+p(d.getUTCDate())+" "+p(d.getUTCHours())+":"+p(d.getUTCMinutes())+" UTC"}
+function fmtP(v){
+ const dec=sym==="USDJPY"?3:(sym==="XAUUSD"||sym==="BTC"||sym==="ETH"||sym==="SOL")?2:5;
+ return v.toFixed(dec);
+}
+/* --- replay position: (replayIdx, subCount, replayCompleted) --- */
+function cutoffIdx(){
+ if(!replayOn)return bars.length-1;
+ return (replayCompleted||subCount>0)?replayIdx:replayIdx-1;
+}
+function displayBar(i){
+ if(!bars[i])return null;
+ if(!replayOn||i<replayIdx)return bars[i];
+ if(i>replayIdx)return null;
+ if(replayCompleted)return bars[i];
+ return SM.aggregateForming(subInfo?subInfo.subbars:[],subCount,bars[i][0]);
+}
+function bucketOf(i){return bars[i]?SM.bucketFor(tf,bars[i][0]):null}
+function replayClock(){
+ if(!replayOn||!bars[replayIdx])return null;
+ return SM.clockFor(bucketOf(replayIdx),subInfo?subInfo.subbars:[],
+   subCount,subInfo?subInfo.tf:null,replayCompleted);
+}
+function granularityLabel(){
+ if(!bars[replayIdx])return"";
+ if(subInfo){
+  const n=subInfo.subbars.length;
+  return "forming via "+subInfo.tf+" sub-bars "+Math.min(subCount,n)+"/"+n+
+   (subInfo.partialEnd?" (sub-bar data ends early; completion = canonical bar)":"");
+ }
+ const cands=(SM.LOWER_CANDIDATES[tf]||[]).join("/");
+ return "no "+cands+" sub-bar data embedded for this bar — bar-by-bar";
+}
+/* --- auto overlays: replay-safe compute ---
+   Only display bars 0..cutoffIdx() are passed in, forming aggregate as
+   current bar; S/R/trendlines/FVG+OB status recomputed at every cutoff,
+   never carried backward. Cached by sym|tf|window|cutoff|forming|toggles. */
+function overlayData(){
+ const cut=cutoffIdx();
+ if(cut<0||!bars.length||typeof Overlays==="undefined")return null;
+ const cur=displayBar(cut);
+ if(!cur)return null;
+ const key=[sym,tf,bars.length,bars[0][0],cut,cur.slice(0,5).join(","),
+  JSON.stringify(ov)].join("|");
+ if(ovCache.key===key)return ovCache.data;
+ const disp=[];
+ for(let i=0;i<=cut;i++)disp.push(displayBar(i));
+ const data=Overlays.computeOverlays(disp,cut,ov);
+ ovCache={key:key,data:data};
+ return data;
+}
+function indicatorLegend(idx){
+ const o=overlayData();
+ if(!o||idx==null||idx<0||idx>o.asof)return"";
+ const parts=[];
+ if(isFinite(o.atr[idx]))parts.push("ATR14 "+fmtP(o.atr[idx]));
+ if(ov.ema&&o.ema)for(const p of[9,21,50,200])
+  if(isFinite(o.ema[p][idx]))parts.push("EMA"+p+" "+fmtP(o.ema[p][idx]));
+ if(ov.rsi&&o.rsi&&isFinite(o.rsi[idx]))parts.push("RSI14 "+o.rsi[idx].toFixed(1));
+ if(ov.macd&&o.macd&&isFinite(o.macd.line[idx]))
+  parts.push("MACD "+fmtP(o.macd.line[idx])+
+   (isFinite(o.macd.signal[idx])?"/"+fmtP(o.macd.signal[idx]):""));
+ return parts.length?"  | "+parts.join(" · "):"";
+}
+function drawOvSeries(g,values,cut,color,width,dash){
+ ctx.strokeStyle=color;ctx.lineWidth=width||1.2;ctx.setLineDash(dash||[]);
+ ctx.beginPath();let started=false;
+ const end=Math.min(cut,g.i1-1);
+ for(let i=g.i0;i<=end;i++){const v=values[i];
+  if(!isFinite(v)){started=false;continue}
+  if(!started){ctx.moveTo(g.x(i),g.y(v));started=true}
+  else ctx.lineTo(g.x(i),g.y(v))}
+ ctx.stroke();ctx.setLineDash([]);
+}
+function drawOverlays(g){
+ const o=overlayData();if(!o)return;
+ const cut=cutoffIdx(),rightX=Math.min(g.pw,g.x(cut)+g.bw/2);
+ ctx.font="11px system-ui";
+ if(ov.fvg)for(const f of o.fvgs.slice(-8)){
+  const col=f.kind==="bullish"?"38,166,154":"239,83,80";
+  const a=f.status==="open"?0.16:f.status==="touched"?0.09:0.04;
+  ctx.fillStyle="rgba("+col+","+a+")";
+  ctx.fillRect(g.x(f.idx),g.y(f.zone_high),rightX-g.x(f.idx),
+   Math.max(1,g.y(f.zone_low)-g.y(f.zone_high)));
+  ctx.fillStyle="rgba("+col+",0.95)";ctx.textAlign="left";ctx.textBaseline="top";
+  ctx.fillText("FVG"+(f.status!=="open"?" "+f.status:""),g.x(f.idx)+3,g.y(f.zone_high)+2)}
+ if(ov.ob)for(const b of o.obs.slice(-6)){
+  const col=b.kind==="bullish"?"41,98,255":"255,152,0";
+  const a=b.status==="open"?0.15:b.status==="touched"?0.09:0.04;
+  ctx.fillStyle="rgba("+col+","+a+")";
+  ctx.fillRect(g.x(b.idx),g.y(b.zone_high),rightX-g.x(b.idx),
+   Math.max(1,g.y(b.zone_low)-g.y(b.zone_high)));
+  ctx.fillStyle="rgba("+col+",0.95)";ctx.textAlign="left";ctx.textBaseline="bottom";
+  ctx.fillText("OB"+(b.status!=="open"?" "+b.status:""),g.x(b.idx)+3,g.y(b.zone_low)-2)}
+ if(ov.sr)for(const z of o.sr.slice(0,8)){
+  const col=z.side==="support"?"38,166,154":"239,83,80";
+  ctx.fillStyle="rgba("+col+",0.07)";
+  ctx.fillRect(g.x(z.first_idx),g.y(z.zone_high),rightX-g.x(z.first_idx),
+   Math.max(1,g.y(z.zone_low)-g.y(z.zone_high)));
+  ctx.strokeStyle="rgba("+col+",0.75)";ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(g.x(z.first_idx),g.y(z.level));
+  ctx.lineTo(rightX,g.y(z.level));ctx.stroke();
+  ctx.fillStyle="rgba("+col+",0.95)";ctx.textAlign="right";ctx.textBaseline="bottom";
+  ctx.fillText((z.side==="support"?"S ":"R ")+fmtP(z.level)+" ×"+z.touches+
+   " str "+z.strength.toFixed(1),rightX-3,g.y(z.level)-2)}
+ if(ov.bollinger&&o.bollinger){
+  drawOvSeries(g,o.bollinger.upper,cut,"rgba(120,123,134,0.8)",1,[5,4]);
+  drawOvSeries(g,o.bollinger.lower,cut,"rgba(120,123,134,0.8)",1,[5,4]);
+  drawOvSeries(g,o.bollinger.mid,cut,"rgba(120,123,134,0.55)",1,[2,3])}
+ if(ov.donchian&&o.donchian){
+  drawOvSeries(g,o.donchian.upper,cut,"rgba(38,166,154,0.85)",1.2,[6,3]);
+  drawOvSeries(g,o.donchian.lower,cut,"rgba(255,152,0,0.85)",1.2,[6,3])}
+ if(ov.ema&&o.ema){
+  const cols={9:"#f5c542",21:"#2962ff",50:"#ab47bc",200:"#d1d4dc"};
+  for(const p of[9,21,50,200])drawOvSeries(g,o.ema[p],cut,cols[p],1.2)}
+ if(ov.trendlines)for(const t of o.trendlines){
+  const col=t.side==="support"?"#26a69a":"#ef5350";
+  ctx.strokeStyle=col;ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(g.x(t.i1),g.y(t.p1));
+  ctx.lineTo(g.x(cut),g.y(t.level_at_asof));ctx.stroke();
+  ctx.fillStyle=col;ctx.textAlign="left";ctx.textBaseline="bottom";
+  ctx.fillText("TL ×"+t.touches,g.x(t.i2)+3,g.y(t.p2)-2)}
+ if(ov.structure){
+  ctx.textAlign="center";
+  for(const e of o.events.slice(-15)){
+   const up=e.type.endsWith("_up"),col=up?"#26a69a":"#ef5350";
+   ctx.strokeStyle=col;ctx.globalAlpha=0.6;ctx.setLineDash([3,3]);ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(g.x(e.swing_idx),g.y(e.level));
+   ctx.lineTo(g.x(e.idx),g.y(e.level));ctx.stroke();
+   ctx.setLineDash([]);ctx.globalAlpha=1;
+   ctx.fillStyle=col;ctx.textBaseline=up?"bottom":"top";
+   ctx.fillText(e.type.replace("_up"," ↑").replace("_down"," ↓"),
+    g.x(e.idx),g.y(e.level)+(up?-3:3))}
+  for(const s of o.sweeps.slice(-10)){
+   const bar=displayBar(s.idx);if(!bar)continue;
+   const hi=s.type==="sweep_high";
+   ctx.fillStyle="#f5c542";ctx.textBaseline=hi?"bottom":"top";
+   ctx.fillText("Sweep",g.x(s.idx),g.y(hi?bar[2]:bar[3])+(hi?-3:3))}}
+ if(ov.rsi||ov.macd)drawOvPanel(g,o,cut);
+ ctx.textBaseline="middle";
+}
+function drawOvPanel(g,o,cut){
+ const rows=(ov.rsi?1:0)+(ov.macd?1:0);
+ const panelH=Math.min(g.ph*0.38,rows*62),rowH=panelH/rows,y0=g.ph-panelH;
+ ctx.fillStyle="rgba(19,23,34,0.88)";ctx.fillRect(0,y0,g.pw,panelH);
+ ctx.strokeStyle="#2a2e39";ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(0,y0);ctx.lineTo(g.pw,y0);ctx.stroke();
+ const end=Math.min(cut,g.i1-1);
+ const plotRow=(values,top,lo,hi,color,width)=>{
+  ctx.strokeStyle=color;ctx.lineWidth=width||1.2;ctx.beginPath();
+  let started=false;
+  for(let i=g.i0;i<=end;i++){const v=values[i];
+   if(!isFinite(v)){started=false;continue}
+   const y=top+rowH-((v-lo)/(hi-lo))*(rowH-14)-2;
+   if(!started){ctx.moveTo(g.x(i),y);started=true}else ctx.lineTo(g.x(i),y)}
+  ctx.stroke()};
+ let row=0;ctx.textAlign="left";ctx.textBaseline="top";
+ if(ov.rsi&&o.rsi){
+  const top=y0+row*rowH;
+  for(const lv of[30,70]){
+   const y=top+rowH-(lv/100)*(rowH-14)-2;
+   ctx.strokeStyle="rgba(120,123,134,0.5)";ctx.setLineDash([3,3]);
+   ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(g.pw,y);ctx.stroke();ctx.setLineDash([])}
+  plotRow(o.rsi,top,0,100,"#ab47bc",1.4);
+  ctx.fillStyle="#ab47bc";
+  ctx.fillText("RSI14 "+(isFinite(o.rsi[cut])?o.rsi[cut].toFixed(1):"—"),6,top+3);
+  row++}
+ if(ov.macd&&o.macd){
+  const top=y0+row*rowH;
+  let lo=Infinity,hi=-Infinity;
+  for(let i=g.i0;i<=end;i++)
+   for(const v of[o.macd.line[i],o.macd.signal[i],o.macd.hist[i]])
+    if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  if(!isFinite(lo)){lo=-1;hi=1} if(hi===lo){hi+=1;lo-=1}
+  const yZero=top+rowH-((0-lo)/(hi-lo))*(rowH-14)-2;
+  ctx.strokeStyle="rgba(120,123,134,0.5)";
+  ctx.beginPath();ctx.moveTo(0,yZero);ctx.lineTo(g.pw,yZero);ctx.stroke();
+  const bw=Math.max(1,g.bw*0.6);
+  for(let i=g.i0;i<=end;i++){const v=o.macd.hist[i];if(!isFinite(v))continue;
+   const y=top+rowH-((v-lo)/(hi-lo))*(rowH-14)-2;
+   ctx.fillStyle=v>=0?"rgba(38,166,154,0.7)":"rgba(239,83,80,0.7)";
+   ctx.fillRect(g.x(i)-bw/2,Math.min(y,yZero),bw,Math.max(1,Math.abs(yZero-y)))}
+  plotRow(o.macd.line,top,lo,hi,"#2962ff",1.4);
+  plotRow(o.macd.signal,top,lo,hi,"#ff9800",1.2);
+  ctx.fillStyle="#2962ff";
+  ctx.fillText("MACD "+(isFinite(o.macd.line[cut])?fmtP(o.macd.line[cut]):"—"),6,top+3)}
+}
+function buildOvToggles(){
+ const panel=$("ovPanel");
+ if(!panel||panel.children.length)return;
+ for(const[keyName,label]of OV_DEFS){
+  const b=document.createElement("button");
+  b.textContent=label;b.dataset.ov=keyName;
+  b.className=ov[keyName]?"on":"";
+  b.title="Toggle "+label+" (computed up to replay cutoff only)";
+  b.onclick=()=>{ov[keyName]=!ov[keyName];
+   b.className=ov[keyName]?"on":"";
+   try{localStorage.setItem("ovToggles",JSON.stringify(ov))}catch(e){}
+   draw()};
+  panel.appendChild(b)}
+ const note=document.createElement("span");
+ note.className="ovNote";
+ note.textContent="Auto S/R / trendlines / FVG / OB drawing aids hain, signals nahi "+
+  "(S/R bounce edge vs random: reliable nahi; sweep-fade + FVG-retest killed — INDICATORS.md). "+
+  "Replay-safe: sirf replay clock tak ke bars se recompute hota hai.";
+ panel.appendChild(note);
+}
+function loadOvToggles(){
+ try{const saved=JSON.parse(localStorage.getItem("ovToggles")||"null");
+  if(saved)for(const[k]of OV_DEFS)
+   if(typeof saved[k]==="boolean")ov[k]=saved[k]}catch(e){}
+}
+/* Sub-bars come from the embedded lower-TF windows. Embedded windows
+   differ per TF, so older bars honestly fall back to bar-by-bar
+   (labelled); the server version has full history. */
+function resolveSubInfo(idx){
+ const bucket=bucketOf(idx);
+ if(!bucket)return null;
+ const cands=(SM.LOWER_CANDIDATES[tf]||[]).map(ltf=>{
+  const series=(DATA[sym]&&DATA[sym][ltf])||[];
+  return{tf:ltf,bars:series,
+   seriesStart:series.length?series[0][0]:null,
+   seriesEnd:series.length?series[series.length-1][0]:null};
+ });
+ return SM.chooseSubbars(cands,bucket);
+}
+function setReplayPosition(idx,opts){
+ opts=opts||{};
+ if(!bars.length)return;
+ replayIdx=Math.max(0,Math.min(bars.length-1,idx));
+ replayCompleted=!!opts.completed;
+ subCount=opts.subCount||0;
+ subInfo=resolveSubInfo(replayIdx);
+ if(replayCompleted&&subInfo)subCount=subInfo.subbars.length;
+ cross=null;
+ view.end=clampEnd(replayIdx+1);
+ syncReplayUI();
+}
+function syncReplayUI(){
+ if(replayOn&&bars[replayIdx]){
+  $("scrub").max=Math.max(0,bars.length-1);
+  $("scrub").value=replayIdx;
+  $("replayInfo").textContent=(notice?notice+" · ":"")+
+   (replayIdx+1)+"/"+bars.length+" · clock "+fmtT(replayClock())+" · "+granularityLabel();
+ }
+}
+function ohlcText(b,idx){
+ const ch=(b[4]/b[1]-1)*100;
+ let t="<b>"+sym+" "+tf+"</b>  "+fmtT(b[0])+
+ "  O <b>"+fmtP(b[1])+"</b> H <b>"+fmtP(b[2])+"</b> L <b>"+fmtP(b[3])+"</b> C <b>"+fmtP(b[4])+"</b>  "+
+ '<span class="'+(ch>=0?"up":"dn")+'">'+(ch>=0?"+":"")+ch.toFixed(2)+"%</span>"+
+ indicatorLegend(idx);
+ if(replayOn)t+="  | REPLAY "+(replayCompleted?"completed":"FORMING")+
+  " · clock "+fmtT(replayClock())+" · "+granularityLabel();
+ return t;
+}
+function updateLegend(){
+ const cut=cutoffIdx();
+ const idx=cross&&cross.idx<=cut?cross.idx:cut;
+ const b=idx>=0?displayBar(idx):null;
+ if(b)$("legend").innerHTML=ohlcText(b,idx);
+ else if(replayOn&&bars[replayIdx])
+  $("legend").textContent=sym+" "+tf+" · REPLAY clock "+fmtT(replayClock())+" · "+granularityLabel();
+ else $("legend").textContent="No data";
+}
+function updateAutoBtn(){const b=$("autofit");const manual=!!manualScale;
+ b.textContent=manual?"Manual":"Auto";b.classList.toggle("on",!manual);
+ b.title=manual?"Manual price scale — tap for Auto fit":"Auto price scale — drag right price axis for manual scale"}
+function setAutoScale(){manualScale=null;updateAutoBtn();draw()}
+/* Switch symbol/TF: replay clock is preserved (position re-derived
+   in the new series, clamped to the embedded window). */
+function setData(preserveClock){
+ bars=(DATA[sym]&&DATA[sym][tf])||[];
+ view.count=Math.min(120,bars.length||120);
+ manualScale=null;updateAutoBtn();cross=null;notice="";
+ loadDraw();
+ if(replayOn&&bars.length){
+  let idx=bars.length-1;
+  if(preserveClock!=null){
+   idx=bars.findIndex(b=>{const bk=SM.bucketFor(tf,b[0]);return bk&&bk.clockEnd>preserveClock});
+   if(idx<0)idx=bars.length-1;
+   const bk=bucketOf(idx);
+   if(preserveClock>=bk.clockEnd)setReplayPosition(idx,{completed:true});
+   else{
+    setReplayPosition(idx,{completed:false,subCount:0});
+    if(subInfo){
+     const dur=SM.TF_SECONDS[subInfo.tf];
+     subCount=subInfo.subbars.filter(b=>b[0]+dur<=preserveClock).length;
+     if(subCount>0&&subCount>=subInfo.subbars.length)replayCompleted=true;
+     syncReplayUI();
+    }
+   }
+  }else setReplayPosition(Math.min(replayIdx,bars.length-1),{completed:true});
+ }else{
+  view.end=bars.length;
+  subInfo=null;
+ }
+ draw();
+}
+function resize(){const w=Math.max(200,window.innerWidth-52);
+ const barH=$("replayBar").hidden?0:$("replayBar").offsetHeight;
+ const ovH=$("ovPanel").hidden?0:$("ovPanel").offsetHeight;
+ const h=Math.max(200,window.innerHeight-$("top").offsetHeight-barH-ovH-$("hint").offsetHeight);
+ cv.width=w*devicePixelRatio;cv.height=h*devicePixelRatio;
+ cv.style.width=w+"px";cv.style.height=h+"px";draw()}
+function timeToIndexFloat(t){
+ if(!bars.length)return 0;
+ const dur=SM.TF_SECONDS[tf]||86400;
+ if(t<=bars[0][0])return (t-bars[0][0])/dur;
+ const last=bars.length-1;
+ if(t>=bars[last][0])return last+(t-bars[last][0])/dur;
+ let lo=0,hi=last;
+ while(hi-lo>1){const m=(lo+hi)>>1;if(bars[m][0]<=t)lo=m;else hi=m}
+ const span=bars[hi][0]-bars[lo][0];
+ return lo+(span?(t-bars[lo][0])/span:0);
+}
+function drawingVisible(d){
+ if(!replayOn)return true;
+ if(d.cc!=null)return d.cc<=replayClock();
+ if(d.type==="hline")return true;
+ const maxIdx=Math.max(timeToIndexFloat(d.t1),timeToIndexFloat(d.t2));
+ if(maxIdx<replayIdx-0.001)return true;
+ return replayCompleted&&maxIdx<=replayIdx+0.001;
+}
+function geom(){const W=cv.width/devicePixelRatio,H=cv.height/devicePixelRatio;
+ const cutEnd=cutoffIdx()+1;
+ const end=Math.min(view.end,Math.max(cutEnd,0)),start=end-view.count;
+ const i0=Math.max(0,Math.floor(start)),i1=Math.min(Math.max(cutEnd,0),Math.ceil(end));
+ let lo,hi;
+ if(manualScale){lo=manualScale.min;hi=manualScale.max}
+ else{lo=Infinity;hi=-Infinity;
+  for(let i=i0;i<i1;i++){const b=displayBar(i);if(!b)continue;
+   lo=Math.min(lo,b[3]);hi=Math.max(hi,b[2])}
+  if(!isFinite(lo)){lo=0;hi=1} if(hi===lo){hi+=1;lo-=1}
+  const pad=(hi-lo)*0.07;lo-=pad;hi+=pad}
+ const pw=Math.max(50,W-AX),ph=Math.max(50,H-TIME_H),bw=pw/Math.max(view.count,1);
+ return{W,H,start,end,i0,i1,cutEnd,lo,hi,pw,ph,bw,
+  x:i=>(i-start+0.5)*bw, y:p=>ph-(p-lo)/(hi-lo)*ph,
+  priceAt:yy=>lo+(ph-yy)/ph*(hi-lo),
+  idxAt:xx=>start+xx/bw-0.5}}
+function draw(){
+ if(!bars.length){updateLegend();return}
+ const g=geom();ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ ctx.fillStyle="#131722";ctx.fillRect(0,0,g.W,g.H);
+ ctx.font="11px system-ui";ctx.textBaseline="middle";
+ const step=SM.niceTickStep(g.hi-g.lo,Math.max(4,Math.min(12,Math.floor(g.ph/48))));
+ for(let p=Math.ceil(g.lo/step)*step;p<=g.hi;p+=step){const y=g.y(p);
+  ctx.strokeStyle="#1e222d";ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(g.pw,y);ctx.stroke();
+  ctx.fillStyle="#8fa1b8";ctx.textAlign="left";ctx.fillText(fmtP(p),g.pw+6,y)}
+ ctx.fillStyle=manualScale?"#f5c542":"#787b86";ctx.textBaseline="top";
+ ctx.fillText(manualScale?"MANUAL":"AUTO",g.pw+6,4);ctx.textBaseline="middle";
+ const tstep=Math.max(1,Math.floor(view.count/5));
+ ctx.fillStyle="#8fa1b8";
+ for(let i=g.i0;i<g.i1;i+=tstep){const d=new Date(bars[i][0]*1000);
+  const lbl=tf==="M15"||tf==="H1"?(d.getUTCDate()+"/"+(d.getUTCMonth()+1)+" "+d.getUTCHours()+":00")
+   :(d.getUTCDate()+"/"+(d.getUTCMonth()+1)+"/"+String(d.getUTCFullYear()).slice(2));
+  ctx.fillText(lbl,Math.min(Math.max(0,g.x(i)-18),Math.max(0,g.pw-52)),g.H-11)}
+ ctx.save();ctx.beginPath();ctx.rect(0,0,g.pw,g.ph);ctx.clip();
+ const bw=Math.max(1,Math.min(g.bw*0.68,24));
+ for(let i=g.i0;i<g.i1;i++){const b=displayBar(i);if(!b)continue;
+  const x=g.x(i),up=b[4]>=b[1];
+  ctx.strokeStyle=up?"#26a69a":"#ef5350";ctx.fillStyle=ctx.strokeStyle;
+  ctx.beginPath();ctx.moveTo(x,g.y(b[2]));ctx.lineTo(x,g.y(b[3]));ctx.stroke();
+  const y1=g.y(Math.max(b[1],b[4])),y2=g.y(Math.min(b[1],b[4]));
+  ctx.fillRect(x-bw/2,y1,bw,Math.max(1,y2-y1))}
+ const xOfT=t=>g.x(timeToIndexFloat(t));
+ drawings.forEach((d,di)=>{
+  if(!drawingVisible(d))return;
+  ctx.strokeStyle=di===selected?"#ffd54f":"#f5c542";ctx.lineWidth=di===selected?2.5:1.5;
+  if(d.type==="hline"){const y=g.y(d.p);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(g.pw,y);ctx.stroke();
+   ctx.fillStyle="#f5c542";ctx.textAlign="left";ctx.fillText(fmtP(d.p),6,y-8)}
+  else if(d.type==="trend"){ctx.beginPath();ctx.moveTo(xOfT(d.t1),g.y(d.p1));ctx.lineTo(xOfT(d.t2),g.y(d.p2));ctx.stroke()}
+  else if(d.type==="zone"){const x1=xOfT(d.t1),x2=xOfT(d.t2),y1=g.y(Math.max(d.p1,d.p2)),y2=g.y(Math.min(d.p1,d.p2));
+   ctx.fillStyle="rgba(245,197,66,0.16)";ctx.fillRect(Math.min(x1,x2),y1,Math.abs(x2-x1),y2-y1);
+   ctx.strokeRect(Math.min(x1,x2),y1,Math.abs(x2-x1),y2-y1)}});
+ ctx.lineWidth=1;
+ drawOverlays(g);
+ if(pending){ctx.fillStyle="#ffd54f";ctx.beginPath();
+  ctx.arc(xOfT(pending.t),g.y(pending.p),4,0,7);ctx.fill()}
+ ctx.restore();
+ const lastIdx=cutoffIdx();
+ const lastBar=lastIdx>=0?displayBar(lastIdx):null;
+ if(lastBar){const y=g.y(lastBar[4]),col=lastBar[4]>=lastBar[1]?"#26a69a":"#ef5350";
+  if(y>=0&&y<=g.ph){ctx.strokeStyle=col;ctx.globalAlpha=0.55;ctx.setLineDash([4,4]);
+   ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(g.pw,y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+   ctx.fillStyle=col;ctx.fillRect(g.pw,y-9,AX,18);
+   ctx.fillStyle="#fff";ctx.textAlign="left";ctx.fillText(fmtP(lastBar[4]),g.pw+6,y)}}
+ if(cross&&cross.x<=g.pw&&cross.y<=g.ph){
+  ctx.strokeStyle="rgba(120,123,134,0.7)";ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(cross.x,0);ctx.lineTo(cross.x,g.ph);
+  ctx.moveTo(0,cross.y);ctx.lineTo(g.pw,cross.y);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#363c4e";ctx.fillRect(g.pw,cross.y-9,AX,18);
+  ctx.fillStyle="#fff";ctx.textAlign="left";ctx.fillText(fmtP(g.priceAt(cross.y)),g.pw+6,cross.y);
+  const idx=Math.round(cross.idx);
+  if(idx>=0&&idx<=cutoffIdx()&&bars[idx]){const label=fmtT(bars[idx][0]);
+   const tw=ctx.measureText(label).width+12;
+   const tx=Math.min(Math.max(0,cross.x-tw/2),Math.max(0,g.pw-tw));
+   ctx.fillStyle="#363c4e";ctx.fillRect(tx,g.ph,tw,TIME_H);
+   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(label,tx+tw/2,g.ph+TIME_H/2)}}
+ updateLegend();
+ syncReplayUI();
+}
+// controls
+const symSel=$("sym");
+Object.keys(DATA).forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;symSel.appendChild(o)});
+symSel.value=sym;
+symSel.onchange=()=>{const clock=replayOn?replayClock():null;sym=symSel.value;setData(clock)};
+["W1","D1","H4","H1","M15"].forEach(t=>{const b=document.createElement("button");b.textContent=t;
+ if(t===tf)b.className="on";
+ b.onclick=()=>{const clock=replayOn?replayClock():null;tf=t;
+  [...$("tfs").children].forEach(x=>x.className=x.textContent===t?"on":"");setData(clock)};
+ $("tfs").appendChild(b)});
+document.querySelectorAll(".tool").forEach(b=>b.onclick=()=>{
+ tool=b.dataset.tool;pending=null;
+ document.querySelectorAll(".tool").forEach(x=>x.className="tool"+(x===b?" on":""))});
+$("del").onclick=()=>{if(selected>=0){drawings.splice(selected,1);selected=-1;saveDraw();draw()}};
+$("clear").onclick=()=>{
+ if(!drawings.length||confirm("Delete all "+drawings.length+" drawings for "+sym+" "+tf+"?")){
+  drawings=[];selected=-1;saveDraw();draw()}};
+$("exportBtn").onclick=()=>{
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([serializeDrawings()],{type:"application/json"}));
+ a.download="drawings_"+sym+"_"+tf+".json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const parsed=parseImportedDrawings(await file.text());
+  if(!parsed.drawings.length){alert("No valid drawings in that file.");return}
+  const mismatch=(parsed.symbol&&parsed.symbol!==sym)||(parsed.tf&&parsed.tf!==tf)
+   ?" WARNING: file is for "+(parsed.symbol||"?")+" "+(parsed.tf||"?")+", current chart is "+sym+" "+tf+".":"";
+  if(!confirm("Replace current "+sym+" "+tf+" drawings with "+parsed.drawings.length+" imported drawing(s)?"+mismatch))return;
+  drawings=parsed.drawings;selected=-1;saveDraw();draw();
+ }catch(err){alert("Import failed: "+err.message)}
+ e.target.value="";
+};
+$("autofit").onclick=setAutoScale;
+$("ovBtn").onclick=()=>{
+ const panel=$("ovPanel");
+ panel.hidden=!panel.hidden;
+ $("ovBtn").className=panel.hidden?"":"on";
+ resize();
+};
+function clampEnd(end){const maxEnd=replayOn?Math.max(0,cutoffIdx()+1):bars.length;
+ return Math.max(Math.min(view.count,maxEnd),Math.min(maxEnd,end))}
+function zoomCenter(factor){if(!bars.length)return;const g=geom();const anchor=g.idxAt(g.pw/2);
+ view.count=SM.zoomCount(view.count,factor,MIN_COUNT,MAX_COUNT);
+ const bw=g.pw/view.count;view.end=clampEnd(anchor-(g.pw/2/bw-0.5)+view.count);draw()}
+$("zoomin").onclick=()=>zoomCenter(1/1.3);
+$("zoomout").onclick=()=>zoomCenter(1.3);
+$("jumpBtn").onclick=()=>{
+ const v=$("jumpDate").value;
+ if(!v||!bars.length){notice="Pick a date first.";syncReplayUI();return}
+ stopPlay();
+ const ts=Math.floor(Date.parse(v+"T00:00:00Z")/1000);
+ let anchor=bars.findIndex(b=>b[0]>=ts);
+ notice="";
+ if(anchor<0){anchor=bars.length-1;notice=v+" is after the last embedded "+sym+" "+tf+" bar — showing the last bar"}
+ else if(ts<bars[0][0]){anchor=0;notice=v+" is before the first embedded "+sym+" "+tf+" bar — showing the first bar"}
+ if(replayOn){
+  if(anchor>0)setReplayPosition(anchor-1,{completed:true});
+  else setReplayPosition(0,{completed:false,subCount:0});
+ }else{
+  view.end=clampEnd(anchor+Math.floor(view.count/2));
+ }
+ syncReplayUI();draw();
+};
+/* --- replay controls: Live forming + Skip side by side --- */
+$("replay").onclick=()=>{replayOn=!replayOn;stopPlay();notice="";
+ $("replay").textContent=replayOn?"✕ Exit Replay":"▶ Replay";
+ $("replayBar").hidden=!replayOn;
+ if(replayOn&&bars.length)setReplayPosition(Math.max(0,bars.length-200),{completed:true});
+ else view.end=bars.length;
+ resize()};
+function stepSub(dir){
+ if(!bars.length)return;
+ const n=subInfo?subInfo.subbars.length:0;
+ if(dir>0){
+  if(replayCompleted){
+   if(replayIdx>=bars.length-1){stopPlay();return}
+   setReplayPosition(replayIdx+1,{completed:false,subCount:0});
+   if(subInfo&&subInfo.subbars.length)subCount=1;else replayCompleted=true;
+  }else if(subCount<n)subCount+=1;
+  else replayCompleted=true;
+ }else{
+  if(replayCompleted&&n>0){replayCompleted=false;subCount=n}
+  else if(!replayCompleted&&subCount>1)subCount-=1;
+  else if(replayIdx>0){setReplayPosition(replayIdx-1,{completed:true});draw();return}
+  else{subCount=0;replayCompleted=false}
+ }
+ view.end=clampEnd(replayIdx+1);
+ syncReplayUI();draw();
+}
+/* Skip: current candle completes instantly, land directly on the
+   NEXT candle completed (canonical OHLC). No intrabar movement. */
+function skipBar(){
+ if(!bars.length)return;
+ if(replayIdx>=bars.length-1){
+  if(!replayCompleted){replayCompleted=true;
+   if(subInfo)subCount=subInfo.subbars.length;syncReplayUI();draw()}
+  stopPlay();return;
+ }
+ setReplayPosition(replayIdx+1,{completed:true});
+ draw();
+}
+function stepBackBar(){
+ if(!bars.length||replayIdx<=0)return;
+ setReplayPosition(replayIdx-1,{completed:true});draw();
+}
+$("stepf").onclick=()=>stepSub(1);
+$("stepb").onclick=()=>stepSub(-1);
+$("skip").onclick=skipBar;
+$("stepbBar").onclick=stepBackBar;
+$("scrub").oninput=e=>{stopPlay();setReplayPosition(parseInt(e.target.value,10),{completed:true});draw()};
+function stopPlay(){playing=false;$("play").textContent="▶ Play";if(playTimer)clearInterval(playTimer)}
+function startPlayTimer(){
+ if(playTimer)clearInterval(playTimer);
+ const interval=1000/parseFloat($("speed").value);
+ playTimer=setInterval(()=>{
+  if(replayCompleted&&replayIdx>=bars.length-1){stopPlay();return}
+  if(replayMode==="bar")skipBar();else stepSub(1);
+ },interval);
+}
+$("play").onclick=()=>{
+ if(playing){stopPlay();return}
+ if(!bars.length||(replayCompleted&&replayIdx>=bars.length-1))return;
+ playing=true;$("play").textContent="⏸ Pause";startPlayTimer()};
+$("speed").onchange=()=>{if(playing)startPlayTimer()};
+function setReplayMode(mode){
+ /* Mode switch preserves replay position/clock exactly. */
+ replayMode=mode;
+ $("modeLive").classList.toggle("on",mode==="live");
+ $("modeBar").classList.toggle("on",mode==="bar");
+ if(playing)startPlayTimer();
+ syncReplayUI();draw();
+}
+$("modeLive").onclick=()=>setReplayMode("live");
+$("modeBar").onclick=()=>setReplayMode("bar");
+document.addEventListener("keydown",e=>{
+ const tag=(e.target&&e.target.tagName||"").toLowerCase();
+ if(tag==="input"||tag==="select"||tag==="textarea")return;
+ if(e.key==="+"||e.key==="=")zoomCenter(1/1.3);
+ else if(e.key==="-"||e.key==="_")zoomCenter(1.3);
+ else if(e.key==="a"||e.key==="A")setAutoScale();
+ else if(replayOn&&e.key==="ArrowRight"&&e.shiftKey){e.preventDefault();skipBar()}
+ else if(replayOn&&e.key==="ArrowLeft"&&e.shiftKey){e.preventDefault();stepBackBar()}
+ else if(replayOn&&e.key==="ArrowRight"){e.preventDefault();stepSub(1)}
+ else if(replayOn&&e.key==="ArrowLeft"){e.preventDefault();stepSub(-1)}
+ else if(replayOn&&(e.key==="s"||e.key==="S"))skipBar();
+ else if(replayOn&&e.key===" "){e.preventDefault();$("play").onclick()}
+ else if(e.key==="ArrowRight"){e.preventDefault();view.end=clampEnd(view.end+Math.max(1,view.count*0.1));draw()}
+ else if(e.key==="ArrowLeft"){e.preventDefault();view.end=clampEnd(view.end-Math.max(1,view.count*0.1));draw()}
+ else if((e.key==="Delete"||e.key==="Backspace")&&selected>=0){
+  e.preventDefault();drawings.splice(selected,1);selected=-1;saveDraw();draw()}});
+// pointer interaction: axis drags / pan / pinch / tap
+let ptrs=new Map(),drag=null,pinch=null,moved=0,downAt=0,lastAxisTap=0,pinchUsed=false;
+function regionOf(x,y){const g=geom();
+ if(x>g.pw&&y<=g.ph)return"priceAxis";
+ if(y>g.ph&&x<=g.pw)return"timeAxis";
+ if(x<=g.pw&&y<=g.ph)return"plot";return"corner"}
+function distSeg(px,py,a,b){const dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy||1;
+ let t=((px-a.x)*dx+(py-a.y)*dy)/l2;t=Math.max(0,Math.min(1,t));
+ return Math.hypot(px-(a.x+t*dx),py-(a.y+t*dy))}
+function hitDrawing(x,y){const g=geom();
+ const xOfT=t=>g.x(timeToIndexFloat(t));
+ for(let i=drawings.length-1;i>=0;i--){const d=drawings[i];
+  if(!drawingVisible(d))continue;
+  if(d.type==="hline"&&Math.abs(y-g.y(d.p))<=8)return i;
+  if(d.type==="trend"&&distSeg(x,y,{x:xOfT(d.t1),y:g.y(d.p1)},{x:xOfT(d.t2),y:g.y(d.p2)})<=8)return i;
+  if(d.type==="zone"){const x1=Math.min(xOfT(d.t1),xOfT(d.t2)),x2=Math.max(xOfT(d.t1),xOfT(d.t2));
+   const y1=g.y(Math.max(d.p1,d.p2)),y2=g.y(Math.min(d.p1,d.p2));
+   if(x>=x1&&x<=x2&&y>=y1&&y<=y2)return i}}
+ return -1}
+cv.addEventListener("pointerdown",e=>{
+ if(!bars.length)return;
+ try{cv.setPointerCapture(e.pointerId)}catch(err){}
+ if(ptrs.size===0){moved=0;downAt=Date.now();pinchUsed=false}
+ ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+ if(ptrs.size===2){const p=[...ptrs.values()];pinchUsed=true;pending=null;
+  pinch={startDist:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),origCount:view.count,
+   midX:(p[0].x+p[1].x)/2,midY:(p[0].y+p[1].y)/2,origEnd:view.end,
+   origManual:manualScale?{...manualScale}:null};
+  drag=null;return}
+ if(ptrs.size>2)return;
+ const region=regionOf(e.offsetX,e.offsetY),g=geom();
+ if(region==="priceAxis"){
+  drag={kind:"priceScale",startY:e.offsetY,origMin:g.lo,origMax:g.hi,
+        anchorPrice:g.priceAt(e.offsetY)}}
+ else if(region==="timeAxis"){
+  drag={kind:"timeScale",startX:e.offsetX,origCount:view.count,anchorIdx:g.idxAt(e.offsetX)}}
+ else if(region==="plot"&&tool==="pan"){
+  drag={kind:"pan",startX:e.offsetX,startY:e.offsetY,origEnd:view.end,
+        origManual:manualScale?{...manualScale}:null}}
+ else drag=null});
+cv.addEventListener("pointermove",e=>{
+ if(!bars.length)return;
+ const g=geom();
+ if(e.pointerType==="mouse"&&ptrs.size===0){
+  if(regionOf(e.offsetX,e.offsetY)==="plot"){
+   const idx=Math.min(Math.round(g.idxAt(e.offsetX)),cutoffIdx());
+   cross={x:e.offsetX,y:e.offsetY,idx:Math.max(0,idx)};
+  }else cross=null;
+  cv.style.cursor=regionOf(e.offsetX,e.offsetY)==="priceAxis"?"ns-resize":
+   regionOf(e.offsetX,e.offsetY)==="timeAxis"?"ew-resize":"crosshair";
+  draw();return}
+ if(!ptrs.has(e.pointerId))return;
+ const prev=ptrs.get(e.pointerId);
+ moved+=Math.abs(e.offsetX-prev.x)+Math.abs(e.offsetY-prev.y);
+ ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+ if(pinch&&ptrs.size>=2){const p=[...ptrs.values()];
+  const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+  const midX=(p[0].x+p[1].x)/2,midY=(p[0].y+p[1].y)/2;
+  const origBw=g.pw/pinch.origCount;
+  const anchorIdx=(pinch.origEnd-pinch.origCount)+pinch.midX/origBw-0.5;
+  view.count=SM.pinchCount(pinch.origCount,pinch.startDist,d,MIN_COUNT,MAX_COUNT);
+  const bw=g.pw/view.count;
+  view.end=clampEnd(anchorIdx-(midX/bw-0.5)+view.count);
+  if(pinch.origManual)manualScale=SM.panPriceRange(
+   pinch.origManual.min,pinch.origManual.max,midY-pinch.midY,g.ph);
+  draw();return}
+ if(!drag)return;
+ if(drag.kind==="priceScale"){
+  const r=SM.priceRangeForDrag(drag.origMin,drag.origMax,drag.anchorPrice,e.offsetY-drag.startY);
+  manualScale={min:r.min,max:r.max};updateAutoBtn()}
+ else if(drag.kind==="timeScale"){
+  view.count=SM.timeCountForDrag(drag.origCount,e.offsetX-drag.startX,MIN_COUNT,MAX_COUNT);
+  const bw=g.pw/view.count;
+  view.end=clampEnd(drag.anchorIdx-(drag.startX/bw-0.5)+view.count)}
+ else if(drag.kind==="pan"){
+  view.end=clampEnd(drag.origEnd-(e.offsetX-drag.startX)/g.bw);
+  if(drag.origManual)manualScale=SM.panPriceRange(
+   drag.origManual.min,drag.origManual.max,e.offsetY-drag.startY,g.ph)}
+ draw()});
+function endPointer(e){
+ ptrs.delete(e.pointerId);
+ if(ptrs.size<2)pinch=null;
+ if(ptrs.size>0)return;
+ drag=null;
+ if(pinchUsed||moved>8||Date.now()-downAt>600||!bars.length)return;
+ const region=regionOf(e.offsetX,e.offsetY),g=geom();
+ if(region==="priceAxis"){
+  const now=Date.now();
+  if(now-lastAxisTap<400){setAutoScale();lastAxisTap=0}else lastAxisTap=now;
+  return}
+ if(region!=="plot")return;
+ const cut=cutoffIdx();
+ if(cut<0)return;
+ const idx=Math.max(0,Math.min(cut,Math.round(g.idxAt(e.offsetX))));
+ const price=g.priceAt(e.offsetY);
+ const cc=replayOn?replayClock():null;
+ if(tool==="hline"){drawings.push({type:"hline",p:price,cc});saveDraw();draw();return}
+ if(tool==="trend"||tool==="zone"){
+  const pt={t:bars[idx][0],p:price};
+  if(!pending){pending=pt;draw()}
+  else{drawings.push({type:tool,t1:pending.t,p1:pending.p,t2:pt.t,p2:pt.p,cc});
+   pending=null;saveDraw();draw()}return}
+ cross={x:e.offsetX,y:e.offsetY,idx};
+ selected=hitDrawing(e.offsetX,e.offsetY);
+ draw()}
+cv.addEventListener("pointerup",endPointer);
+cv.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);pinch=null;drag=null});
+cv.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&ptrs.size===0){cross=null;draw()}});
+cv.addEventListener("dblclick",e=>{
+ if(bars.length&&regionOf(e.offsetX,e.offsetY)==="priceAxis")setAutoScale()});
+cv.addEventListener("wheel",e=>{e.preventDefault();if(!bars.length)return;const g=geom();
+ if(regionOf(e.offsetX,e.offsetY)==="priceAxis"){
+  const r=SM.priceRangeForDrag(g.lo,g.hi,g.priceAt(e.offsetY),e.deltaY*0.2);
+  manualScale={min:r.min,max:r.max};updateAutoBtn();draw();return}
+ const anchor=g.idxAt(e.offsetX);
+ view.count=SM.zoomCount(view.count,e.deltaY>0?1.15:1/1.15,MIN_COUNT,MAX_COUNT);
+ const bw=g.pw/view.count;
+ view.end=clampEnd(anchor-(e.offsetX/bw-0.5)+view.count);draw()},{passive:false});
+window.addEventListener("resize",resize);
+loadOvToggles();buildOvToggles();
+setData(null);resize();
+</script></body></html>
